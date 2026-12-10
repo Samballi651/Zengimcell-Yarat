@@ -1,5 +1,6 @@
 import { body, fail, json, requireMsisdn } from '@/lib/api';
-import { asLang, writeLyrics } from '@/lib/lyrics';
+import { asLang } from '@/lib/lyrics';
+import { writeChecked } from '@/lib/write';
 import { moderateFull } from '@/lib/moderation';
 import { db, newId } from '@/lib/store';
 import type { Creation, Mode, Voice } from '@/lib/types';
@@ -38,12 +39,15 @@ export async function POST(req: Request) {
   if (nameCheck && !nameCheck.ok) return fail('moderation', 422, { moderation: { ...nameCheck, hits: [] }, field: 'name' });
   const medium = [check, nameCheck].find((x) => x?.risk === 'medium');
 
-  const lyrics = writeLyrics({ mode: b.mode, ...inputs, description });
+  const written = await writeChecked({ mode: b.mode, ...inputs, description });
+  const lyrics = written.lyrics;
+  const reviewReason = medium?.reason ?? written.reviewReason;
   const c: Creation = {
     id: newId(), msisdn: m, mode: b.mode, inputs, lyrics,
     voice: b.voice === 'ai_male' ? 'ai_male' : 'ai_female',
     status: 'lyrics', variants: [], createdAt: new Date().toISOString(),
-    ...(medium ? { review: 'pending' as const, reviewReason: medium.reason } : {}),
+    lyricsSource: written.source,
+    ...(reviewReason ? { review: 'pending' as const, reviewReason } : {}),
   };
   db.creations.set(c.id, c);
   return json({ creation: withStatus(c) }, 201);

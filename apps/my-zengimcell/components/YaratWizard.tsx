@@ -15,7 +15,7 @@ interface Mod { ok: boolean; hits: Hit[]; reason?: string; cleaned?: string; ris
 type ModStatus = 'idle' | 'checking' | 'ok' | 'warn' | 'blocked';
 interface Creation {
   id: string; mode: Mode; lyrics: string; voice: Voice; status: string; progress: number; stage: string | null;
-  variants: { id: string }[]; review?: 'pending' | 'approved'; reviewReason?: string; inputs?: Record<string, string>;
+  variants: { id: string }[]; review?: 'pending' | 'approved'; reviewReason?: string; inputs?: Record<string, string>; lyricsSource?: 'ai' | 'template';
 }
 interface Saved { id: string; mode: Mode; status: string; title: string; lang: Lang; createdAt: string; variants: { id: string }[]; }
 /** Everything needed to come back to the same place after closing the page. */
@@ -339,7 +339,8 @@ export function YaratWizard({ initialPhone, initialSubscribed, initialFree, init
     setBusy(true);
     const r = await api(`/yarat/creations/${creation.id}/lyrics`, { method: 'PUT', body: { regenerate: true, attempt: attempt + 1 } });
     setBusy(false);
-    if (r.ok) { setAttempt((a) => a + 1); setLyrics(r.data.creation.lyrics); }
+    if (r.ok) { setAttempt((a) => a + 1); setLyrics(r.data.creation.lyrics); setCreation(r.data.creation); }
+    else setError(errText(r.data.error));
   }
 
   async function generate() {
@@ -414,7 +415,7 @@ export function YaratWizard({ initialPhone, initialSubscribed, initialFree, init
   if (step === 'describe') bar = { label: busy ? 'Yazılır…' : 'Sözləri yarat', act: () => writeLyrics(), ok: !busy && !descBlocked && canDescribe, hint: !canDescribe ? 'Bir cümlə yaz və ya ideyalardan birini seç' : priceHint };
   if (step === 'number' && !codeSent) bar = { label: 'SMS kodu göndər', act: () => requestLoginCode(), ok: !busy && phoneInput.replace(/\D/g, '').length >= 9, sec: 'Geri', secAct: () => setStep('describe') };
   if (step === 'number' && codeSent) bar = { label: busy ? 'Yoxlanılır…' : 'Təsdiqlə', act: () => verifyLogin(), ok: !busy && code.length === 4 };
-  if (step === 'lyrics') bar = { label: busy ? 'Göndərilir…' : creationStatus === 'failed' ? 'Yenidən cəhd et' : 'Melodiyanı yarat', act: generate, ok: !busy && !lyricsBlocked && lyrics.trim().length >= 5, sec: 'Yenidən yaz', secAct: regenerate };
+  if (step === 'lyrics') bar = { label: busy ? 'Göndərilir…' : creationStatus === 'failed' ? 'Yenidən cəhd et' : 'Melodiyanı yarat', act: generate, ok: !busy && !lyricsBlocked && lyrics.trim().length >= 5, sec: busy ? 'Yazılır…' : 'Yenidən yaz', secAct: regenerate };
   if (step === 'choose') bar = { label: `ZəngimCELL-ə qoş · ${priceLabel}`, act: startConnect, ok: !!variant && !busy && !reviewPending, hint: reviewPending ? 'Moderator təsdiqindən sonra' : free ? 'Bu ayın pulsuz melodiyası' : undefined };
   if (step === 'connect') bar = { label: busy ? 'Qoşulur…' : 'Qoşulmanı təsdiqlə', act: () => connect(), ok: !busy && code.length === 4 };
   if (step === 'done') bar = { label: 'Yenisini yarat', act: restart, ok: true };
@@ -553,7 +554,7 @@ export function YaratWizard({ initialPhone, initialSubscribed, initialFree, init
               <div className="mz-field">
                 <label className="mz-label" htmlFor="lyrics">Sözləri oxu və istəsən düzəlt · {LANG_LABEL[lang]}</label>
                 <textarea id="lyrics" className={`mz-textarea mz-lyricsbox${lyricsBlocked ? ' is-error' : ''}`} value={lyrics} maxLength={1500} onChange={(e) => setLyrics(e.target.value)} />
-                <span className="mz-small">İstənilən sözü dəyişə bilərsən, hər düzəliş yenidən yoxlanılır.</span>
+                <span className="mz-small">İstənilən sözü dəyişə bilərsən, hər düzəliş yenidən yoxlanılır. Bəyənmədin? «Yenidən yaz» başqa variant yazacaq.{testMode && creation.lyricsSource && <> · test: {creation.lyricsSource === 'ai' ? 'AI yazıb' : 'şablon'}</>}</span>
               </div>
               <div className="mz-field">
                 <span className="mz-label">{mode === 'assistent' ? 'Kim desin?' : 'Kim oxusun?'}</span>

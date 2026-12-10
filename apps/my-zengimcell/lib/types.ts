@@ -35,6 +35,8 @@ export interface Creation {
   mode: Mode;
   inputs: Record<string, string>;
   lyrics: string;
+  /** Who wrote the current lyrics: the AI writer or the offline template (AI off or failed). */
+  lyricsSource?: 'ai' | 'template';
   voice: Voice;
   status: CreationStatus;
   variants: { id: string; seed: number; status: 'pending' | 'ready' | 'failed' }[];

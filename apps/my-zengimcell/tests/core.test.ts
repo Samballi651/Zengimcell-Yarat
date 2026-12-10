@@ -96,3 +96,20 @@ test('file names are safe ASCII', async () => {
   assert.equal(fileName('Həyat gözəldir, gülümsə', '30s', 'wav'), 'zengimcell-heyat-gozeldir-gulumse-30s.wav');
   assert.equal(fileName('Привет мир', '', 'mp3'), 'zengimcell-privet-mir.mp3');
 });
+
+test('ai lyrics: sections are formatted per language and mode', async () => {
+  const { formatSections } = await import('../lib/ai-lyrics');
+  const song = formatSections([{ type: 'verse', lines: ['Строка один', '[Припев]', '«Строка два»'] }, { type: 'chorus', lines: ['Улыбнись'] }], 'musiqi', 'ru');
+  assert.equal(song, '[Куплет]\nСтрока один\nСтрока два\n\n[Припев]\nУлыбнись');
+  assert.equal(formatSections([{ type: 'greeting', lines: ['Merhaba!', 'Birazdan döneceğim.'] }], 'assistent', 'tr'), 'Merhaba! Birazdan döneceğim.');
+  assert.throws(() => formatSections([{ type: 'poem', lines: [' '] }], 'seir', 'az'));
+});
+
+test('ai lyrics: templates when no key', async () => {
+  const prev = process.env.GEMINI_API_KEY; delete process.env.GEMINI_API_KEY;
+  const { composeLyrics } = await import('../lib/ai-lyrics');
+  const w = await composeLyrics({ mode: 'musiqi', description: 'Hayat güzel', lang: 'tr' });
+  assert.equal(w.source, 'template');
+  assert.match(w.lyrics, /^\[Kıta\]/);
+  if (prev) process.env.GEMINI_API_KEY = prev;
+});
