@@ -29,3 +29,4 @@ export const ERRORS: Record<string, string> = {
   unauthorized: 'Sessiyanın vaxtı bitib. Yenidən daxil ol.',
 };
 export const errText = (code?: string) => (code && ERRORS[code]) || 'Nəsə alınmadı. Yenidən cəhd et.';
+ERRORS.busy = 'Melodiya hələ hazırlanır. Hazır olandan sonra silə bilərsən.';

@@ -1,3 +1,4 @@
+import { PhoneMenu } from '@/components/PhoneMenu';
 import { YaratWizard } from '@/components/YaratWizard';
 import { asset } from '@/lib/client';
 import { formatMsisdn } from '@/lib/msisdn';
@@ -21,7 +22,7 @@ export default async function YaratPage() {
         <nav className="mz-topbar__nav" aria-label="Xidmət">
           <a href="https://zengim.az">Melodiyalar kataloqu</a>
         </nav>
-        {m && <span className="mz-chip mz-topbar__phone">{formatMsisdn(m)}</span>}
+        {m && <PhoneMenu phone={formatMsisdn(m)} />}
       </header>
       <main className="mz-main" id="main">
         <YaratWizard

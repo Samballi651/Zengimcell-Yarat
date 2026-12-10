@@ -51,5 +51,5 @@ export function withStatus(c: Creation, now = Date.now()) {
 
 export function ownedCreation(id: string, msisdn: string): Creation | null {
   const c = db.creations.get(id);
-  return c && c.msisdn === msisdn ? c : null;
+  return c && c.msisdn === msisdn && !c.deletedAt ? c : null;
 }

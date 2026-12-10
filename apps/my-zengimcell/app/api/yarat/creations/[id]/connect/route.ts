@@ -21,7 +21,7 @@ export async function POST(req: Request, ctx: { params: Promise<{ id: string }> 
   const b = await body<{ code: string; variantId: string; fragmentStart: number; msisdn: string; idempotencyKey: string }>(req);
 
   const any = db.creations.get(id);
-  if (!any) return fail('not_found', 404);
+  if (!any || any.deletedAt) return fail('not_found', 404);
   if (any.msisdn !== m) return fail('number_mismatch', 403);
   if (b.msisdn) {
     const p = parseMsisdn(String(b.msisdn));
