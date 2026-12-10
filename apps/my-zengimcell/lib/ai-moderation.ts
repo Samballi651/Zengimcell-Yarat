@@ -2,7 +2,7 @@
 // Runs on the description, on generated lyrics and on every edit, after the L1 dictionary passes.
 // Only the text goes out, never the phone number. Runs on Gemini; turned on by GEMINI_API_KEY.
 // Without the key only the L1 dictionary runs.
-import { ApiError, GoogleGenAI } from '@google/genai';
+import { GoogleGenAI } from '@google/genai';
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import type { Mode } from './types';
@@ -63,9 +63,11 @@ async function askGemini(text: string, kind: string, mode?: Mode): Promise<AiVer
     try {
       return await askGeminiModel(models[i], text, kind, mode);
     } catch (e) {
-      const busy = e instanceof ApiError && (e.status === 503 || e.status === 429);
-      if (!busy || i === models.length - 1) throw e;
-      console.warn(`[ai-moderation] ${models[i]} busy (${(e as ApiError).status}), trying ${models[i + 1]}`);
+      // The SDK's ApiError carries the HTTP status; match on it, or on the code in the message as a fallback.
+      const status = (e as { status?: number }).status ?? Number(/"code":\s*(\d{3})/.exec((e as Error).message)?.[1]);
+      const retry = status === 503 || status === 429 || status === 404;
+      if (!retry || i === models.length - 1) throw e;
+      console.warn(`[ai-moderation] ${models[i]} unavailable (${status}), trying ${models[i + 1]}`);
     }
   }
   return null;
