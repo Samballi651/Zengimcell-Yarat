@@ -2,12 +2,22 @@
 // lyrics and on every edit. L2 (semantic classifier) and L3 (audio check) plug in behind `moderate()`.
 // The word list here is a short placeholder; the real dictionary is owned by ops and loaded from the CMS.
 
-export type ModerationCategory = 'profanity' | 'insult' | 'drugs' | 'violence' | 'brand_or_celebrity';
+export type ModerationCategory = 'profanity' | 'insult' | 'drugs' | 'violence' | 'brand_or_celebrity' | 'ai';
 
 export interface ModerationHit { category: ModerationCategory; fragment: string; start: number; end: number; }
-export interface ModerationResult { ok: boolean; hits: ModerationHit[]; reason?: string; }
+export interface ModerationResult {
+  ok: boolean;
+  hits: ModerationHit[];
+  reason?: string;
+  /** low = passes, medium = needs a person before going live, high = blocked. */
+  risk?: 'low' | 'medium' | 'high';
+  /** Which levels ran: 'l1' dictionary, 'l2' AI classifier. */
+  checked?: ('l1' | 'l2')[];
+  /** Short labels of what is wrong, for the chips under the text (Azerbaijani). */
+  tags?: string[];
+}
 
-const DICTIONARY: Record<ModerationCategory, string[]> = {
+const DICTIONARY: Record<Exclude<ModerationCategory, 'ai'>, string[]> = {
   profanity: ['blyat', 'bljad', 'fuck', 'shit', 'sik', 'qəhbə', 'qehbe'],
   insult: ['axmaq', 'gerizekali', 'idiot', 'durak', 'debil', 'eşşək', 'essek'],
   drugs: ['narkotik', 'heroin', 'kokain', 'marixuana', 'наркотик'],
@@ -21,7 +31,16 @@ export const REASONS: Record<ModerationCategory, string> = {
   drugs: 'Narkotik mövzusu olmaz',
   violence: 'Zorakılıq və hədə olmaz',
   brand_or_celebrity: 'Tanınmış şəxslərin və brendlərin adları olmaz',
+  ai: 'Bu mətni qəbul edə bilmirik',
 };
+
+export const TAGS: Record<string, string> = {
+  profanity: 'Söyüş', insult: 'Təhqiramiz söz', drugs: 'Narkotik', violence: 'Zorakılıq', brand_or_celebrity: 'Məşhur ad və ya brend',
+  hate: 'Nifrət nitqi', politics: 'Siyasi məzmun', sexual: 'Erotik məzmun', religion_or_state: 'Din və dövlət rəmzləri',
+  celebrity_imitation: 'Məşhur ifaçının səsini təqlid', copyright: 'Başqasının mahnısı', personal_data: 'Şəxsi məlumat',
+  advertising: 'Reklam', impersonation: 'Təşkilat adından danışmaq', other: 'Qaydalara uyğun deyil',
+};
+const tagsOf = (cats: string[]) => [...new Set(cats.map((c) => TAGS[c] ?? TAGS.other))];
 
 // Cyrillic look-alikes and symbol swaps people use to get past filters.
 const CHAR_MAP: Record<string, string> = {
@@ -57,7 +76,7 @@ export function moderate(text: string): ModerationResult {
   const sqMap: number[] = [];
   for (let i = 0; i < norm.length; i++) if (i === 0 || norm[i] !== norm[i - 1]) sqMap.push(i);
   const hits: ModerationHit[] = [];
-  for (const [category, words] of Object.entries(DICTIONARY) as [ModerationCategory, string[]][]) {
+  for (const [category, words] of Object.entries(DICTIONARY) as [Exclude<ModerationCategory, 'ai'>, string[]][]) {
     for (const w of words) {
       const needle = squeeze(normalise(w).norm);
       if (!needle) continue;
@@ -66,7 +85,12 @@ export function moderate(text: string): ModerationResult {
         const at = sq.indexOf(needle, from);
         if (at < 0) break;
         // Short roots only match as whole words to avoid false positives ("sik" in "musiqi").
-        const startSrc = map[sqMap[at]];
+        // A squeezed run can join the end of one word to the start of the next ("qonşuma axmaq"):
+        // start the hit at the last letter of the run that begins a word.
+        const runEnd = (sqMap[at + 1] ?? norm.length) - 1;
+        let startNorm = sqMap[at];
+        for (let k = runEnd; k > sqMap[at]; k--) if (!/\p{L}/u.test(text[map[k] - 1] ?? ' ')) { startNorm = k; break; }
+        const startSrc = map[startNorm];
         const endNorm = sqMap[at + needle.length - 1];
         const endSrc = map[endNorm] + 1;
         const before = text[startSrc - 1] ?? ' ';
@@ -81,7 +105,9 @@ export function moderate(text: string): ModerationResult {
     }
   }
   hits.sort((a, b) => a.start - b.start);
-  return hits.length ? { ok: false, hits, reason: REASONS[hits[0].category] } : { ok: true, hits };
+  return hits.length
+    ? { ok: false, hits, reason: REASONS[hits[0].category], risk: 'high', checked: ['l1'], tags: tagsOf(hits.map((h) => h.category)) }
+    : { ok: true, hits, risk: 'low', checked: ['l1'] };
 }
 
 /** "Problemli hissələri sil": removes flagged fragments and tidies spaces. */
@@ -89,4 +115,25 @@ export function stripHits(text: string, hits: ModerationHit[]): string {
   let out = text;
   for (const h of [...hits].sort((a, b) => b.start - a.start)) out = out.slice(0, h.start) + out.slice(h.end);
   return out.replace(/[ \t]{2,}/g, ' ').replace(/ +([,.!?])/g, '$1').trim();
+}
+
+/** L1 then, if it passes, L2 (AI). Medium AI risk passes generation but is flagged for review. */
+export async function moderateFull(text: string, kind: 'description' | 'name' | 'lyrics', mode?: import('./types').Mode): Promise<ModerationResult> {
+  const l1 = moderate(text);
+  if (!l1.ok) return l1;
+  const { aiModerate } = await import('./ai-moderation');
+  const v = await aiModerate(text, kind, mode);
+  if (!v) return l1;
+  const hits: ModerationHit[] = [];
+  for (const f of v.fragments) {
+    if (!f) continue;
+    const at = text.indexOf(f);
+    if (at >= 0 && !hits.some((h) => h.start === at)) hits.push({ category: 'ai', fragment: f, start: at, end: at + f.length });
+  }
+  hits.sort((a, b) => a.start - b.start);
+  const reason = v.reason_az || REASONS.ai;
+  const tags = tagsOf(v.categories.length ? v.categories : ['other']);
+  if (v.risk === 'high') return { ok: false, hits, reason, risk: 'high', checked: ['l1', 'l2'], tags };
+  if (v.risk === 'medium') return { ok: true, hits, reason, risk: 'medium', checked: ['l1', 'l2'], tags };
+  return { ok: true, hits: [], risk: 'low', checked: ['l1', 'l2'] };
 }

@@ -38,6 +38,7 @@ export async function POST(req: Request, ctx: { params: Promise<{ id: string }> 
     return fail('already_connected', 409);
   }
   if (withStatus(c).status !== 'ready') return fail('not_ready', 409);
+  if (c.review === 'pending') return fail('review_pending', 409);
   const variant = c.variants.find((v) => v.id === b.variantId && v.status === 'ready');
   if (!variant) return fail('bad_variant');
 

@@ -63,3 +63,15 @@ test('session: signed and tamper-proof', () => {
   assert.equal(decodeSession(`${forged}.${sig}`), null);
   assert.equal(decodeSession(`${p}.x${sig.slice(1)}`), null);
 });
+
+test('moderateFull without an AI key falls back to the dictionary and labels the problem', async () => {
+  const { moderateFull } = await import('../lib/moderation');
+  delete process.env.ANTHROPIC_API_KEY;
+  const bad = await moderateFull('qonşuma a x m a q de', 'description', 'musiqi');
+  assert.equal(bad.ok, false);
+  assert.equal(bad.risk, 'high');
+  assert.deepEqual(bad.tags, ['Təhqiramiz söz']);
+  const good = await moderateFull('Anamın ad gününə şən mahnı', 'description', 'musiqi');
+  assert.equal(good.ok, true);
+  assert.deepEqual(good.checked, ['l1']);
+});

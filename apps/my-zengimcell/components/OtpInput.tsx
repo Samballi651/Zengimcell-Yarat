@@ -2,12 +2,12 @@
 import { useEffect, useRef, useState } from 'react';
 
 /** 4-digit code. Calls onComplete as soon as the 4th digit is entered (spec 06). */
-export function OtpInput({ onComplete, disabled, invalid, label }: { onComplete: (code: string) => void; disabled?: boolean; invalid?: boolean; label: string }) {
+export function OtpInput({ onComplete, onChange, disabled, invalid, label }: { onComplete: (code: string) => void; onChange?: (code: string) => void; disabled?: boolean; invalid?: boolean; label: string }) {
   const [digits, setDigits] = useState(['', '', '', '']);
   const refs = useRef<(HTMLInputElement | null)[]>([]);
 
   useEffect(() => { refs.current[0]?.focus(); }, []);
-  useEffect(() => { if (invalid) { setDigits(['', '', '', '']); refs.current[0]?.focus(); } }, [invalid]);
+  useEffect(() => { if (invalid) { setDigits(['', '', '', '']); onChange?.(''); refs.current[0]?.focus(); } }, [invalid]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function set(i: number, raw: string) {
     const v = raw.replace(/\D/g, '');
@@ -16,6 +16,7 @@ export function OtpInput({ onComplete, disabled, invalid, label }: { onComplete:
       v.slice(0, 4).split('').forEach((c, k) => { if (i + k < 4) next[i + k] = c; });
     } else next[i] = v;
     setDigits(next);
+    onChange?.(next.join(''));
     const firstEmpty = next.findIndex((d) => !d);
     if (firstEmpty === -1) onComplete(next.join(''));
     else if (v) refs.current[Math.min(firstEmpty, 3)]?.focus();

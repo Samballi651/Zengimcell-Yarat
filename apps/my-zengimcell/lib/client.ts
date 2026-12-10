@@ -24,6 +24,8 @@ export const ERRORS: Record<string, string> = {
   number_mismatch: 'Melodiya başqa nömrə ilə yaradılıb və yalnız ona qoşula bilər.',
   description_required: 'Bir-iki sözlə nə istədiyini yaz.',
   not_ready: 'Melodiya hələ hazır deyil.',
+  review_pending: 'Mətn operator tərəfindən yoxlanılır. Təsdiqdən sonra SMS ilə xəbər verəcəyik.',
+  too_many_checks: 'Çox tez-tez yoxlama. Bir dəqiqə gözlə.',
   unauthorized: 'Sessiyanın vaxtı bitib. Yenidən daxil ol.',
 };
 export const errText = (code?: string) => (code && ERRORS[code]) || 'Nəsə alınmadı. Yenidən cəhd et.';

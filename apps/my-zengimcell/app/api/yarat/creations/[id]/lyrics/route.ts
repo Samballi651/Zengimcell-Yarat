@@ -1,6 +1,6 @@
 import { body, fail, json, requireMsisdn } from '@/lib/api';
 import { writeLyrics } from '@/lib/lyrics';
-import { moderate } from '@/lib/moderation';
+import { moderateFull } from '@/lib/moderation';
 import type { Voice } from '@/lib/types';
 import { ownedCreation, withStatus } from '@/lib/yarat';
 
@@ -19,9 +19,10 @@ export async function PUT(req: Request, ctx: { params: Promise<{ id: string }> }
   }
   if (typeof b.lyrics === 'string') {
     const text = b.lyrics.slice(0, 1500);
-    const r = moderate(text);
+    const r = await moderateFull(text, 'lyrics', c.mode);
     if (!r.ok) return fail('moderation', 422, { moderation: r });
     c.lyrics = text;
+    if (r.risk === 'medium') { c.review = 'pending'; c.reviewReason = r.reason; }
   }
   return json({ creation: withStatus(c) });
 }

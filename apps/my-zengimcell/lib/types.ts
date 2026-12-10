@@ -38,6 +38,9 @@ export interface Creation {
   variants: { id: string; seed: number; status: 'pending' | 'ready' | 'failed' }[];
   generationStartedAt?: number;
   connectedAt?: string;
+  /** 'pending' when the AI classifier returned medium risk: a person must approve before connection. */
+  review?: 'pending' | 'approved';
+  reviewReason?: string;
   createdAt: string;
 }
 
