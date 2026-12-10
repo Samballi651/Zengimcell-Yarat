@@ -1,0 +1,119 @@
+// Music / voice provider adapter (docs/08 §6). The provider is never named in the UI.
+// With ELEVENLABS_API_KEY set, audio comes from ElevenLabs; without it a local synth stands in so
+// the flow can be tested end to end for free.
+import { synthWav } from './audio';
+import type { Mode, Voice } from './types';
+
+export interface Audio { data: Buffer; contentType: string; }
+
+export interface GenerateRequest {
+  mode: Mode;
+  lyrics: string;
+  voice: Voice;
+  inputs: Record<string, string>;
+  seconds: number;
+  seed: number;
+}
+
+const API = process.env.ELEVENLABS_API_BASE ?? 'https://api.elevenlabs.io';
+const KEY = () => process.env.ELEVENLABS_API_KEY;
+export const providerMode = () => (KEY() ? 'live' : 'mock');
+
+// Styles must be English tags; lyrics can be any language. No artist names (rejected by the API too).
+const GENRE: Record<string, string[]> = {
+  Pop: ['azerbaijani pop', 'catchy', 'modern production'],
+  Muğam: ['azerbaijani mugham', 'tar', 'kamancha', 'ethnic'],
+  Rep: ['hip hop', 'rap', 'punchy drums'],
+  Ballada: ['ballad', 'piano', 'emotional'],
+  Meyxana: ['azerbaijani meykhana', 'rhythmic spoken rap', 'folk percussion'],
+  Uşaq: ['children song', 'playful', 'simple melody'],
+};
+const MOOD: Record<string, string[]> = { Şən: ['upbeat', 'happy'], Romantik: ['romantic', 'warm'], Sakit: ['calm', 'gentle'], Enerjili: ['energetic', 'driving'] };
+const POEM_MUSIC: Record<string, string[]> = { Fortepiano: ['soft piano'], Tar: ['azerbaijani tar'], Saz: ['saz', 'folk strings'], Musiqisiz: ['minimal ambient pad'] };
+const POEM_STYLE: Record<string, string[]> = { Klassik: ['classical poetry recitation'], Müasir: ['modern spoken word'], Uşaq: ['gentle storytelling for children'] };
+
+function splitSections(lyrics: string): { name: string; lines: string[] }[] {
+  const out: { name: string; lines: string[] }[] = [];
+  let cur: { name: string; lines: string[] } | null = null;
+  for (const raw of lyrics.split('\n')) {
+    const line = raw.trim();
+    const head = line.match(/^\[(.+)\]$/);
+    if (head) { cur = { name: head[1], lines: [] }; out.push(cur); continue; }
+    if (!line) continue;
+    if (!cur) { cur = { name: 'Bənd', lines: [] }; out.push(cur); }
+    cur.lines.push(line.slice(0, 200));
+  }
+  return out.filter((s) => s.lines.length);
+}
+
+const SECTION_EN: Record<string, string> = { 'Bənd': 'Verse', 'Nəqərat': 'Chorus', 'Giriş': 'Intro', 'Körpü': 'Bridge' };
+
+/** ElevenLabs Music compose with a composition plan (music_v2_5 chunks): exact, approved lyrics only. */
+export function compositionPlan(r: GenerateRequest) {
+  const voiceTag = r.voice === 'ai_male' ? 'male vocals' : 'female vocals';
+  const sections = splitSections(r.lyrics);
+  const total = r.seconds * 1000;
+  let base: string[];
+  if (r.mode === 'seir') {
+    base = [...(POEM_STYLE[r.inputs.style] ?? POEM_STYLE.Müasir), ...(POEM_MUSIC[r.inputs.music] ?? POEM_MUSIC.Tar), r.voice === 'ai_male' ? 'male narrator' : 'female narrator', 'spoken, not sung', 'azerbaijani language'];
+  } else {
+    base = [...(GENRE[r.inputs.genre] ?? GENRE.Pop), ...(MOOD[r.inputs.mood] ?? []), voiceTag, 'azerbaijani language', 'clear vocals'];
+  }
+  const weights = sections.map((s) => Math.max(1, s.lines.length));
+  const sum = weights.reduce((a, b) => a + b, 0) || 1;
+  let used = 0;
+  const chunks = sections.map((s, i) => {
+    const last = i === sections.length - 1;
+    const d = last ? total - used : Math.max(3000, Math.min(120000, Math.round((total * weights[i]) / sum / 1000) * 1000));
+    used += d;
+    return {
+      text: `[${SECTION_EN[s.name] ?? s.name}]\n${s.lines.join('\n')}`,
+      duration_ms: Math.max(3000, Math.min(120000, d)),
+      positive_styles: base,
+      negative_styles: ['explicit', 'distorted vocals'],
+    };
+  });
+  return { chunks };
+}
+
+async function eleven(path: string, body: unknown): Promise<Audio> {
+  const res = await fetch(`${API}${path}`, {
+    method: 'POST',
+    headers: { 'xi-api-key': KEY()!, 'Content-Type': 'application/json', Accept: 'audio/mpeg' },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(240_000),
+  });
+  if (!res.ok) {
+    const text = await res.text().catch(() => '');
+    // Never forward provider details to the user; log for ops.
+    console.error(`[provider] ${path} → ${res.status}: ${text.slice(0, 500)}`);
+    throw new Error(`provider_${res.status}`);
+  }
+  return { data: Buffer.from(await res.arrayBuffer()), contentType: res.headers.get('content-type') ?? 'audio/mpeg' };
+}
+
+const VOICE_IDS: Record<Voice, string | undefined> = {
+  ai_female: process.env.ELEVENLABS_VOICE_FEMALE,
+  ai_male: process.env.ELEVENLABS_VOICE_MALE,
+};
+
+export async function generateAudio(r: GenerateRequest): Promise<Audio> {
+  if (!KEY()) return { data: synthWav(r.seed, r.seconds), contentType: 'audio/wav' };
+
+  if (r.mode === 'assistent') {
+    // Eleven v3 TTS officially supports Azerbaijani.
+    const voiceId = VOICE_IDS[r.voice];
+    if (!voiceId) throw new Error('voice_not_configured');
+    return eleven(`/v1/text-to-speech/${encodeURIComponent(voiceId)}?output_format=mp3_44100_128`, {
+      text: r.lyrics,
+      model_id: process.env.ELEVENLABS_TTS_MODEL ?? 'eleven_v3',
+      language_code: 'az',
+      seed: r.seed % 4294967295,
+    });
+  }
+  return eleven(`/v1/music?output_format=mp3_44100_128`, {
+    model_id: process.env.ELEVENLABS_MUSIC_MODEL ?? 'music_v2_5',
+    composition_plan: compositionPlan(r),
+    seed: r.seed % 2147483647,
+  });
+}

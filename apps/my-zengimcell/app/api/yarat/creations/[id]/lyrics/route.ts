@@ -1,0 +1,27 @@
+import { body, fail, json, requireMsisdn } from '@/lib/api';
+import { writeLyrics } from '@/lib/lyrics';
+import { moderate } from '@/lib/moderation';
+import type { Voice } from '@/lib/types';
+import { ownedCreation, withStatus } from '@/lib/yarat';
+
+/** Save edited lyrics (re-moderated on every edit) or ask for a new version. */
+export async function PUT(req: Request, ctx: { params: Promise<{ id: string }> }) {
+  const m = await requireMsisdn();
+  if (typeof m !== 'string') return m;
+  const c = ownedCreation((await ctx.params).id, m);
+  if (!c) return fail('not_found', 404);
+  if (c.status !== 'lyrics') return fail('locked', 409);
+  const b = await body<{ lyrics: string; voice: Voice; regenerate: boolean; attempt: number }>(req);
+  if (b.voice) c.voice = b.voice === 'ai_male' ? 'ai_male' : 'ai_female';
+  if (b.regenerate) {
+    c.lyrics = writeLyrics({ mode: c.mode, ...c.inputs, description: c.inputs.description ?? '' }, Number(b.attempt ?? 1));
+    return json({ creation: withStatus(c) });
+  }
+  if (typeof b.lyrics === 'string') {
+    const text = b.lyrics.slice(0, 1500);
+    const r = moderate(text);
+    if (!r.ok) return fail('moderation', 422, { moderation: r });
+    c.lyrics = text;
+  }
+  return json({ creation: withStatus(c) });
+}
