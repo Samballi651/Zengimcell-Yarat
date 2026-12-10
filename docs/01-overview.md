@@ -19,7 +19,7 @@ Goals:
 
 Status: the kit v1.0 was delivered on 2026-11-04 and the developer shipped most of it. A review of the live build on 2026-12-04 lists the remaining fixes (see [04 · Home page](04-home-page.md#review-of-the-live-build-2026-12-04)).
 
-## Workstream 2 — ZəngimCELL Yarat
+## Workstream 2 — ZəngimCELL AI
 
 **Brief:** a new feature on zengim.az where a subscriber creates their own ringback tone.
 
@@ -35,7 +35,7 @@ Status: designed and prototyped (desktop + mobile, clickable, fully in Azerbaija
 
 ## Out of scope (for now)
 
-- Sharing a Yarat tone with friends, codes for others, or publishing to the catalogue.
+- Sharing a ZəngimCELL AI tone with friends, codes for others, or publishing to the catalogue.
 - Pages other than the home page (header, sidebar, player and footer are shared, so they change site-wide).
 - Backend changes for the home page redesign.
 
@@ -53,5 +53,7 @@ Status: designed and prototyped (desktop + mobile, clickable, fully in Azerbaija
 | 2026-12-04 | Same number for creation and connection, verified by OTP |
 | 2026-12-04 | The generation provider is not mentioned anywhere in the user interface |
 | 2026-12-04 | Pricing: 1 free melody per month for subscribers, then 1,80 AZN each |
+| 2026-12-10 | Renamed **ZəngimCELL Yarat → ZəngimCELL AI** (YARAT is an existing art centre in Baku). Code, routes (`/api/ai/…`) and docs follow; the repo, the Render service and the design canvas keep the old name for now |
+| 2026-12-10 | Words are the subscriber's message to the caller, not about calls; languages az / ru / tr |
 | 2026-12-04 | Wording: "Qoşulma" instead of "Qurulma"; buttons use the softer "Qoşulmanı təsdiqlə" |
 | 2026-12-10 | ElevenLabs chosen as the music/voice provider |

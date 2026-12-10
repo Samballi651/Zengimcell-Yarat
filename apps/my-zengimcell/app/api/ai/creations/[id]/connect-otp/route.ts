@@ -1,6 +1,6 @@
 import { fail, json, requireMsisdn } from '@/lib/api';
 import { sendOtp } from '@/lib/otp';
-import { ownedCreation, withStatus } from '@/lib/yarat';
+import { ownedCreation, withStatus } from '@/lib/creations';
 
 /** Second code, always to the number the creation was made with. */
 export async function POST(_req: Request, ctx: { params: Promise<{ id: string }> }) {

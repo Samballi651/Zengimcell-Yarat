@@ -22,7 +22,7 @@ const Verdict = z.object({
 });
 export type AiVerdict = z.infer<typeof Verdict>;
 
-const SYSTEM = `You moderate user text for ZəngimCELL Yarat, a service where a mobile subscriber in Azerbaijan creates a personal ringback tone (what callers hear instead of the ring): a song, a poem read over music, or a short spoken greeting.
+const SYSTEM = `You moderate user text for ZəngimCELL AI, a service where a mobile subscriber in Azerbaijan creates a personal ringback tone (what callers hear instead of the ring): a song, a poem read over music, or a short spoken greeting.
 The text is a description, a name, or lyrics. It is usually Azerbaijani, sometimes Russian, Turkish or English, often transliterated (ə→e, ş→s, ç→c), mixed Cyrillic/Latin, or disguised with symbols (a→@, o→0) and spaces between letters. Judge the meaning, not only the words.
 
 Not allowed:

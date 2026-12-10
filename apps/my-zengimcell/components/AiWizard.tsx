@@ -9,7 +9,7 @@ import { cutFragment, saveBlob } from '@/lib/ringtone';
 import { LANG_LABEL, MODE_TITLE, fileName, titleOf } from '@/lib/title';
 import type { Lang, Mode, Voice } from '@/lib/types';
 
-// Layout follows the Yarat canvas: Main (desktop) and MobileScreens (390 px).
+// Layout follows the design canvas: Main (desktop) and MobileScreens (390 px).
 type Step = 'describe' | 'number' | 'lyrics' | 'generating' | 'choose' | 'connect' | 'done';
 interface Hit { category: string; fragment: string; start: number; end: number; }
 interface Mod { ok: boolean; hits: Hit[]; reason?: string; cleaned?: string; risk?: 'low' | 'medium' | 'high'; tags?: string[]; checked?: string[]; }
@@ -21,11 +21,11 @@ interface Creation {
 interface Saved { id: string; mode: Mode; status: string; title: string; lang: Lang; createdAt: string; variants: { id: string }[]; }
 /** Everything needed to come back to the same place after closing the page. */
 interface Draft { v: 1; step: Step; mode: Mode; inputs: Record<string, string>; creationId?: string; lyrics: string; voice: Voice; attempt: number; variant?: string; fragment: Record<string, number>; }
-const DRAFT_KEY = 'yarat:draft:v1';
+const DRAFT_KEY = 'zcai:draft:v1';
 const DEFAULT_INPUTS: Record<string, string> = { description: '', name: '', lang: 'az', genre: 'Pop', mood: 'Şən', style: 'Müasir', music: 'Tar', situation: 'is', tone: 'Səmimi' };
 const STATUS_LABEL: Record<string, string> = { lyrics: 'Qaralama', generating: 'Hazırlanır', ready: 'Hazırdır', failed: 'Alınmadı', connected: 'Qoşulub' };
 
-const VARIANT_SECONDS = Number(process.env.NEXT_PUBLIC_YARAT_TRACK_SECONDS ?? 45);
+const VARIANT_SECONDS = Number(process.env.NEXT_PUBLIC_AI_TRACK_SECONDS ?? process.env.NEXT_PUBLIC_YARAT_TRACK_SECONDS ?? 45);
 const ASSISTENT_SECONDS = 20;
 const FRAGMENT_SECONDS = 30;
 const DESC_MAX = 300;
@@ -68,7 +68,7 @@ const TIPS: Record<Step, string> = {
   number: 'Melodiya yalnız təsdiqlənmiş nömrəyə qoşula bilər. Bu, başqasının nömrəsinə melodiya qoyulmasının qarşısını alır.',
   lyrics: 'Adlar və tarixlər düz yazılıbmı, yoxla. Səs məhz bu mətni oxuyacaq.',
   generating: 'Bu səhifədən çıxa bilərsən. Qayıdanda qaldığın yerdən davam edəcəksən.',
-  choose: 'Hər iki variantı dinlə. Bəyəndiyin hissəni telefona yüklə və ya ZəngimCELL-ə qoş: zəng edən seçdiyin 30 saniyəni eşidəcək.',
+  choose: 'Hər iki variantı dinlə. Bəyəndiyin hissəni telefona yüklə və ya gözləmə melodiyası et: zəng edən seçdiyin 30 saniyəni eşidəcək.',
   connect: 'Kod yalnız qoşulmanı təsdiqləyir. Pul yalnız uğurlu qoşulmadan sonra tutulur.',
   done: 'Bir dostundan zəng etməsini xahiş et və nəticəni yoxla. Melodiya «Mənim melodiyalarım» bölməsində qalır.',
 };
@@ -84,11 +84,11 @@ function useModeration(text: string, kind: 'description' | 'name' | 'lyrics', mo
     let live = true;
     setSt((s) => ({ status: s.status === 'blocked' ? 'blocked' : 'checking', r: s.r, text: s.text }));
     const fast = setTimeout(async () => {
-      const r = await api<Mod>('/yarat/moderate', { body: { text } });
+      const r = await api<Mod>('/ai/moderate', { body: { text } });
       if (live && r.ok && !r.data.ok) setSt({ status: 'blocked', r: r.data, text });
     }, 300);
     const full = setTimeout(async () => {
-      const r = await api<Mod>('/yarat/moderate', { body: { text, full: true, kind, mode } });
+      const r = await api<Mod>('/ai/moderate', { body: { text, full: true, kind, mode } });
       if (!live) return;
       if (!r.ok) { setSt({ status: 'ok', text }); return; } // the server checks again on submit
       setSt({ status: !r.data.ok ? 'blocked' : r.data.risk === 'medium' ? 'warn' : 'ok', r: r.data, text });
@@ -173,7 +173,7 @@ function ModBox({ st, text, onClean, okText, debug }: { st: { status: ModStatus;
   return null;
 }
 
-export function YaratWizard({ initialPhone, initialSubscribed, initialFree, initialPriceAzn, testMode = false }: { initialPhone: string | null; initialSubscribed: boolean; initialFree: boolean; initialPriceAzn: number; testMode?: boolean }) {
+export function AiWizard({ initialPhone, initialSubscribed, initialFree, initialPriceAzn, testMode = false }: { initialPhone: string | null; initialSubscribed: boolean; initialFree: boolean; initialPriceAzn: number; testMode?: boolean }) {
   const [phone, setPhone] = useState<string | null>(initialPhone);
   const [subscribed, setSubscribed] = useState(initialSubscribed);
   const [free, setFree] = useState(initialFree);
@@ -240,14 +240,14 @@ export function YaratWizard({ initialPhone, initialSubscribed, initialFree, init
   useEffect(() => { if (phone) void loadSaved(); }, [phone, step]); // eslint-disable-line react-hooks/exhaustive-deps
 
   async function loadSaved() {
-    const r = await api<{ creations: Saved[] }>('/yarat/creations');
+    const r = await api<{ creations: Saved[] }>('/ai/creations');
     if (r.ok) setSaved(r.data.creations);
   }
 
   /** Opens a saved creation at the step its status allows. */
   async function openCreation(id: string, d?: Draft) {
     audio.stop();
-    const r = await api<{ creation: Creation }>(`/yarat/creations/${id}`);
+    const r = await api<{ creation: Creation }>(`/ai/creations/${id}`);
     if (!r.ok) {
       if (d) { setStep('describe'); setResumed(!!(d.inputs.description || d.inputs.name)); }
       else setError('Bu melodiya artıq mövcud deyil.');
@@ -277,7 +277,7 @@ export function YaratWizard({ initialPhone, initialSubscribed, initialFree, init
   /** Edit a finished melody: a new version with the same words opens at the lyrics step. */
   async function editCreation(id: string) {
     setMenu(undefined); setBusy(true); setError(undefined);
-    const r = await api<{ creation: Creation }>(`/yarat/creations/${id}/edit`, { method: 'POST' });
+    const r = await api<{ creation: Creation }>(`/ai/creations/${id}/edit`, { method: 'POST' });
     setBusy(false);
     if (!r.ok) return setError(errText((r.data as { error?: string }).error));
     const src = saved.find((x) => x.id === id);
@@ -288,7 +288,7 @@ export function YaratWizard({ initialPhone, initialSubscribed, initialFree, init
 
   async function deleteCreation(id: string) {
     setBusy(true); setError(undefined);
-    const r = await api<{ removedFromRingback: boolean }>(`/yarat/creations/${id}`, { method: 'DELETE' });
+    const r = await api<{ removedFromRingback: boolean }>(`/ai/creations/${id}`, { method: 'DELETE' });
     setBusy(false); setConfirmDel(undefined); setMenu(undefined);
     if (!r.ok) return setError(errText((r.data as { error?: string }).error));
     const title = saved.find((x) => x.id === id)?.title ?? 'Melodiya';
@@ -315,7 +315,7 @@ export function YaratWizard({ initialPhone, initialSubscribed, initialFree, init
   useEffect(() => {
     if (step !== 'generating' || !creation) return;
     const t = setInterval(async () => {
-      const r = await api<{ creation: Creation }>(`/yarat/creations/${creation.id}`);
+      const r = await api<{ creation: Creation }>(`/ai/creations/${creation.id}`);
       if (!r.ok) return;
       setCreation(r.data.creation);
       if (r.data.creation.status === 'ready') { setStep('choose'); setVariant(r.data.creation.variants[0]?.id); }
@@ -350,7 +350,7 @@ export function YaratWizard({ initialPhone, initialSubscribed, initialFree, init
     // The number is verified on the first "Sözləri yarat" (spec 06, step 2); browsing needs no login.
     if (!phone && !verified) { setStep('number'); return; }
     setBusy(true); setError(undefined);
-    const r = await api('/yarat/creations', { body: { mode, inputs, voice } });
+    const r = await api('/ai/creations', { body: { mode, inputs, voice } });
     setBusy(false);
     if (!r.ok) {
       if (r.status === 401) { setPhone(null); setStep('number'); return; }
@@ -367,7 +367,7 @@ export function YaratWizard({ initialPhone, initialSubscribed, initialFree, init
   async function regenerate() {
     if (!creation) return;
     setBusy(true);
-    const r = await api(`/yarat/creations/${creation.id}/lyrics`, { method: 'PUT', body: { regenerate: true, attempt: attempt + 1 } });
+    const r = await api(`/ai/creations/${creation.id}/lyrics`, { method: 'PUT', body: { regenerate: true, attempt: attempt + 1 } });
     setBusy(false);
     if (r.ok) { setAttempt((a) => a + 1); setLyrics(r.data.creation.lyrics); setCreation(r.data.creation); }
     else setError(errText(r.data.error));
@@ -376,13 +376,13 @@ export function YaratWizard({ initialPhone, initialSubscribed, initialFree, init
   async function generate() {
     if (!creation) return;
     setBusy(true); setError(undefined);
-    const s = await api(`/yarat/creations/${creation.id}/lyrics`, { method: 'PUT', body: { lyrics, voice } });
+    const s = await api(`/ai/creations/${creation.id}/lyrics`, { method: 'PUT', body: { lyrics, voice } });
     if (!s.ok) {
       setBusy(false);
       if (s.data.moderation) return setServerMod({ field: 'lyrics', r: s.data.moderation, text: lyrics });
       return setError(errText(s.data.error));
     }
-    const g = await api(`/yarat/creations/${creation.id}/generate`, { method: 'POST' });
+    const g = await api(`/ai/creations/${creation.id}/generate`, { method: 'POST' });
     setBusy(false);
     if (!g.ok) {
       if (g.data.moderation) return setServerMod({ field: 'lyrics', r: g.data.moderation, text: lyrics });
@@ -395,7 +395,7 @@ export function YaratWizard({ initialPhone, initialSubscribed, initialFree, init
     if (!creation) return;
     audio.stop();
     setBusy(true); setError(undefined);
-    const r = await api(`/yarat/creations/${creation.id}/connect-otp`, { method: 'POST' });
+    const r = await api(`/ai/creations/${creation.id}/connect-otp`, { method: 'POST' });
     setBusy(false);
     if (!r.ok) return setError(errText(r.data.error));
     setDevCode(r.data.devCode); setCode(''); setStep('connect');
@@ -404,7 +404,7 @@ export function YaratWizard({ initialPhone, initialSubscribed, initialFree, init
   async function connect(c = code) {
     if (!creation || busy || c.length < 4) return;
     setBusy(true); setError(undefined);
-    const r = await api(`/yarat/creations/${creation.id}/connect`, { body: { code: c, variantId: variant, fragmentStart: fragment[variant!] ?? 0, idempotencyKey: idem.current } });
+    const r = await api(`/ai/creations/${creation.id}/connect`, { body: { code: c, variantId: variant, fragmentStart: fragment[variant!] ?? 0, idempotencyKey: idem.current } });
     setBusy(false);
     if (!r.ok) return setError(errText(r.data.error));
     setStep('done');
@@ -412,7 +412,7 @@ export function YaratWizard({ initialPhone, initialSubscribed, initialFree, init
 
   async function approveForTest() {
     if (!creation) return;
-    const r = await api(`/yarat/creations/${creation.id}/review`, { method: 'POST' });
+    const r = await api(`/ai/creations/${creation.id}/review`, { method: 'POST' });
     if (r.ok) setCreation(r.data.creation);
   }
 
@@ -430,7 +430,7 @@ export function YaratWizard({ initialPhone, initialSubscribed, initialFree, init
   const reviewPending = creation?.review === 'pending';
   const lyricsTitle = mode === 'musiqi' ? 'Mahnının sözləri' : mode === 'seir' ? 'Şeirin sözləri' : 'Salamlamanın mətni';
   const head: Record<Step, { title: string; back?: () => void; count?: boolean }> = {
-    describe: { title: 'ZəngimCELL Yarat', count: true },
+    describe: { title: 'ZəngimCELL AI', count: true },
     number: { title: 'Nömrəni təsdiqlə', back: () => (codeSent ? setCodeSent(false) : setStep('describe')) },
     lyrics: { title: lyricsTitle, back: () => setStep('describe'), count: true },
     generating: { title: 'Hazırlanır', count: true },
@@ -446,22 +446,22 @@ export function YaratWizard({ initialPhone, initialSubscribed, initialFree, init
   if (step === 'number' && !codeSent) bar = { label: 'SMS kodu göndər', act: () => requestLoginCode(), ok: !busy && phoneInput.replace(/\D/g, '').length >= 9, sec: 'Geri', secAct: () => setStep('describe') };
   if (step === 'number' && codeSent) bar = { label: busy ? 'Yoxlanılır…' : 'Təsdiqlə', act: () => verifyLogin(), ok: !busy && code.length === 4 };
   if (step === 'lyrics') bar = { label: busy ? 'Göndərilir…' : creationStatus === 'failed' ? 'Yenidən cəhd et' : 'Melodiyanı yarat', act: generate, ok: !busy && !lyricsBlocked && lyrics.trim().length >= 5, sec: busy ? 'Yazılır…' : 'Yenidən yaz', secAct: regenerate };
-  if (step === 'choose') bar = { label: `ZəngimCELL-ə qoş · ${priceLabel}`, act: startConnect, ok: !!variant && !busy && !reviewPending, hint: reviewPending ? 'Moderator təsdiqindən sonra' : free ? 'Bu ayın pulsuz melodiyası' : undefined };
+  if (step === 'choose') bar = { label: `Gözləmə melodiyası et · ${priceLabel}`, act: startConnect, ok: !!variant && !busy && !reviewPending, hint: reviewPending ? 'Moderator təsdiqindən sonra' : free ? 'Bu ayın pulsuz melodiyası' : undefined };
   if (step === 'connect') bar = { label: busy ? 'Qoşulur…' : 'Qoşulmanı təsdiqlə', act: () => connect(), ok: !busy && code.length === 4 };
   if (step === 'done') bar = { label: 'Yenisini yarat', act: restart, ok: true };
 
   return (
-    <div className="mz-yarat" data-step={step} ref={topRef}>
+    <div className="mz-ai" data-step={step} ref={topRef}>
       <section className="mz-hero2">
         <svg className="mz-hero2__rings" aria-hidden="true" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMid slice"><g fill="none" transform="rotate(-8 800 130)"><ellipse cx="860" cy="150" rx="520" ry="120" stroke="#7C6EB0" strokeWidth="2" /><ellipse cx="880" cy="160" rx="430" ry="90" stroke="#FFFFFF" strokeOpacity=".5" strokeWidth="1.5" strokeDasharray="380 120 60 220 520 160" /></g></svg>
         <div className="mz-hero2__copy">
           <span className="mz-new">YENİ</span>
-          <h1 className="mz-hero2__title">ZəngimCELL Yarat</h1>
+          <h1 className="mz-hero2__title">ZəngimCELL AI</h1>
           <p className="mz-hero2__lead">Zəng edənlər siqnal əvəzinə sənin mesajını eşitsin: mahnı, şeir və ya salamlama. Azərbaycanca, rusca və ya türkcə.</p>
         </div>
         <div className="mz-hero2__side">
           <div className="mz-hero2__chips"><span className="is-on">Ayda 1 melodiya pulsuz</span><span>Hər növbəti — 1,80 AZN</span></div>
-          <span className="mz-hero2__note">Yarat, telefona yüklə, ZəngimCELL-ə qoş · istənilən vaxt qayıdıb yenidən başlaya bilərsən</span>
+          <span className="mz-hero2__note">Yarat, telefona yüklə, gözləmə melodiyası et · istənilən vaxt qayıdıb yenidən başlaya bilərsən</span>
         </div>
       </section>
 
@@ -738,7 +738,7 @@ export function YaratWizard({ initialPhone, initialSubscribed, initialFree, init
       {phone && saved.length > 0 && (
         <section className="mz-mylist" id="my-melodies" aria-labelledby="my-melodies-title">
           <h2 className="mz-h2" id="my-melodies-title">Mənim melodiyalarım</h2>
-          <p className="mz-small">İstənilən vaxt qayıdıb davam et, telefona yüklə, düzəliş et, sil və ya ZəngimCELL-ə qoş.</p>
+          <p className="mz-small">İstənilən vaxt qayıdıb davam et, telefona yüklə, düzəliş et, sil və ya gözləmə melodiyası et.</p>
           <ul>
             {saved.map((c) => {
               const ready = c.status === 'ready' || c.status === 'connected';
@@ -754,7 +754,7 @@ export function YaratWizard({ initialPhone, initialSubscribed, initialFree, init
                     </span>
                     <span className="mz-mylist__acts">
                       {current ? <span className="mz-small">Açıqdır</span>
-                        : <button type="button" className="mz-btn mz-btn--outline mz-btn--sm mz-btn--round" onClick={() => { setMenu(undefined); void openCreation(c.id); }} disabled={busy}>{c.status === 'connected' ? 'Bax' : ready ? 'Qoş' : 'Davam et'}</button>}
+                        : <button type="button" className="mz-btn mz-btn--outline mz-btn--sm mz-btn--round" onClick={() => { setMenu(undefined); void openCreation(c.id); }} disabled={busy}>{c.status === 'connected' ? 'Bax' : ready ? 'Aç' : 'Davam et'}</button>}
                       <button type="button" className="mz-iconbtn mz-iconbtn--light" aria-label={`${c.title}: digər əməliyyatlar`} aria-expanded={open} aria-controls={`mm-${c.id}`}
                         onClick={() => { setMenu(open ? undefined : c.id); setConfirmDel(undefined); }}>
                         <Icon name="more" size={20} />

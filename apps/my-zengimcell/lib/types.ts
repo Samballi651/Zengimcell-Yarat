@@ -14,9 +14,9 @@ export interface Tone {
   id: string;
   msisdn: string;
   title: string;
-  /** Catalogue code (e.g. "7012") for catalogue tones; null for personal Yarat tones. */
+  /** Catalogue code (e.g. "7012") for catalogue tones; null for personal ZəngimCELL AI tones. */
   code: string | null;
-  source: 'catalog' | 'yarat';
+  source: 'catalog' | 'ai';
   active: boolean;
   seed: number;
   mode?: Mode;

@@ -13,7 +13,7 @@ Decided items are in the [decision log](01-overview.md#decision-log).
 | 5 | Approve the **purple ZəngimCELL logo** (gradient icon vs brand rules) and supply it as SVG | Brand owner | Kit still has the teal PNG |
 | 6 | Remaining fixes on the live build | Frontend dev | List in [04](04-home-page.md#review-of-the-live-build-2026-12-04) |
 
-## ZəngimCELL Yarat
+## ZəngimCELL AI
 
 | # | Question | Owner | Notes |
 |---|---|---|---|

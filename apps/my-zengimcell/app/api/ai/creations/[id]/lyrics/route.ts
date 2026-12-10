@@ -2,7 +2,7 @@ import { body, fail, json, requireMsisdn } from '@/lib/api';
 import { writeChecked } from '@/lib/write';
 import { moderateFull } from '@/lib/moderation';
 import type { Voice } from '@/lib/types';
-import { ownedCreation, withStatus } from '@/lib/yarat';
+import { ownedCreation, withStatus } from '@/lib/creations';
 
 /** Save edited lyrics (re-moderated on every edit) or ask for a new version. */
 export async function PUT(req: Request, ctx: { params: Promise<{ id: string }> }) {

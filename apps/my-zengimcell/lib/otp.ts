@@ -1,4 +1,4 @@
-// OTP for login and for confirming a Yarat connection. In production the code goes out through the
+// OTP for login and for confirming a ZəngimCELL AI connection. In production the code goes out through the
 // Azercell SMS gateway; here it is kept in memory and (with MOCK_OTP=true) returned to the client.
 import { randomInt } from 'node:crypto';
 

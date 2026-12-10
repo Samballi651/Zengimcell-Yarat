@@ -1,5 +1,5 @@
-/* ZəngimCELL Yarat — styles on the ZəngimCELL frontend kit tokens (design/frontend-kit).
-   Layout follows the Yarat canvas: Main (desktop) and MobileScreens (390 px).
+/* ZəngimCELL AI — styles on the ZəngimCELL frontend kit tokens (design/frontend-kit).
+   Layout follows the design canvas: Main (desktop) and MobileScreens (390 px).
    All classes are prefixed "mz-" so the section can be mounted inside zengim.az without clashes. */
 @import './tokens.css';
 
@@ -36,8 +36,8 @@ button:disabled { cursor: not-allowed; }
 .mz-label { font-size: 14px; font-weight: 600; color: var(--c-text); }
 .mz-optional { font-weight: 400; color: var(--c-caption); }
 
-/* ---------- Yarat shell ---------- */
-.mz-yarat { display: flex; flex-direction: column; gap: 20px; scroll-margin-top: 12px; }
+/* ---------- ZəngimCELL AI shell ---------- */
+.mz-ai { display: flex; flex-direction: column; gap: 20px; scroll-margin-top: 12px; }
 
 .mz-hero2 { position: relative; overflow: hidden; background: var(--c-purple); color: #fff; border-radius: var(--r-lg); padding: 32px 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 40px; }
 .mz-hero2__rings { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -274,10 +274,10 @@ button:disabled { cursor: not-allowed; }
   .mz-topbar__nav { display: none; }
   .mz-topbar__phone { min-height: 32px; font-size: 12px; padding: 0 10px; }
   .mz-main { padding: 0; }
-  .mz-yarat { gap: 0; }
+  .mz-ai { gap: 0; }
 
   .mz-hero2 { margin: 16px 16px 4px; padding: 22px 18px 18px; border-radius: var(--r-lg); }
-  .mz-yarat:not([data-step="describe"]) .mz-hero2 { display: none; }
+  .mz-ai:not([data-step="describe"]) .mz-hero2 { display: none; }
   .mz-hero2__title { font-size: 28px; padding: 12px 14px 14px; }
   .mz-hero2__lead { margin-left: 14px; font-size: 14px; padding: 10px 14px; }
   .mz-hero2__side { flex-basis: 100%; }
@@ -312,7 +312,7 @@ button:disabled { cursor: not-allowed; }
 
   .mz-aside { display: block; padding: 16px; background: var(--c-silver); }
   .mz-aside .mz-summary + .mz-summary { margin-top: 12px; }
-  .mz-yarat[data-step="describe"] .mz-aside, .mz-yarat[data-step="number"] .mz-aside { display: none; }
+  .mz-ai[data-step="describe"] .mz-aside, .mz-ai[data-step="number"] .mz-aside { display: none; }
 }
 
 @media (max-width: 360px) {

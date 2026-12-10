@@ -19,9 +19,9 @@ Reference build media queries: `max-width: 1279px`, `max-width: 767px`, `prefers
 - Input font size ≥16px so iOS does not zoom on focus.
 - No horizontal page scroll at 390, 768, 1280 or 1440.
 
-## Yarat on mobile
+## ZəngimCELL AI on mobile
 
-The Yarat canvas has a **clickable mobile prototype** (390×844, one phone that runs the whole flow) and a **7-screen overview** ("Mobile — 7 ekran, icmal"):
+The design canvas has a **clickable mobile prototype** (390×844, one phone that runs the whole flow) and a **7-screen overview** ("Mobile — 7 ekran, icmal"):
 
 1. Home with the three modes, "Necə işləyir" (3 steps) and pricing ("Ayda 1 melodiya pulsuz", "Hər növbəti — 1,80 AZN", "ZəngimCELL abunəçisi olmaq kifayətdir")
 2. Description (with moderation block demo)

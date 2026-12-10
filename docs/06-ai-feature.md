@@ -1,4 +1,4 @@
-# 06 · ZəngimCELL Yarat — product spec
+# 06 · ZəngimCELL AI — product spec
 
 ## What it is
 
@@ -54,7 +54,7 @@ Step bar: **Təsvir → Sözlər və səs → Dinlə və seç → Qoşulma**
 ## Copy rules
 
 - The install word is **"Qoşulma"** (not "Qurulma"). Buttons use the softer form **"Qoşulmanı təsdiqlə"**; avoid the bare command "qoş".
-- The feature name is **"ZəngimCELL Yarat"** everywhere (desktop title, sidebar, mobile banner and header).
+- The feature name is **"ZəngimCELL AI"** everywhere (desktop title, sidebar, mobile banner and header).
 - The whole interface is in Azerbaijani.
 
 ## UX principles applied

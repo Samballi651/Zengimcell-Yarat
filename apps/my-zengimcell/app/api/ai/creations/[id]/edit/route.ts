@@ -1,7 +1,7 @@
 import { fail, json, requireMsisdn } from '@/lib/api';
 import { db, newId } from '@/lib/store';
 import type { Creation } from '@/lib/types';
-import { ownedCreation, withStatus } from '@/lib/yarat';
+import { ownedCreation, withStatus } from '@/lib/creations';
 
 /**
  * Edit a melody that is already made: generated audio cannot be changed in place, so this starts a
