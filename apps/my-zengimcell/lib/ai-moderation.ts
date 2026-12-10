@@ -64,8 +64,9 @@ async function askGemini(text: string, kind: string, mode?: Mode): Promise<AiVer
   });
   const reason = res.candidates?.[0]?.finishReason;
   if (res.promptFeedback?.blockReason || reason === 'SAFETY' || reason === 'PROHIBITED_CONTENT' || reason === 'BLOCKLIST') return DECLINED;
-  if (!res.text) return null;
+  if (!res.text) { console.error('[ai-moderation] empty answer, finishReason:', reason); return null; }
   const parsed = Verdict.safeParse(JSON.parse(res.text));
+  if (!parsed.success) console.error('[ai-moderation] answer did not match the schema:', parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; '));
   return parsed.success ? parsed.data : null;
 }
 
