@@ -228,6 +228,31 @@ button:disabled { cursor: not-allowed; }
 .mz-status--connected { color: #4F5A00; }
 .mz-status--failed { color: #B23F00; }
 
+/* Number menu (log out) */
+.mz-phonemenu { position: relative; margin-left: auto; }
+.mz-phonemenu__btn { border: 0; cursor: pointer; min-height: 44px; }
+.mz-phonemenu__btn svg { transition: transform 150ms ease-out; }
+.mz-phonemenu__btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.mz-phonemenu__pop { position: absolute; right: 0; top: calc(100% + 8px); z-index: 30; width: 260px; background: #fff; border-radius: var(--r-md); box-shadow: 0 12px 32px rgba(43, 34, 51, .18); padding: 16px; display: flex; flex-direction: column; gap: 6px; animation: mz-in 150ms ease-out; }
+.mz-phonemenu__pop strong { font-size: 16px; color: var(--c-ink); margin-bottom: 4px; }
+.mz-phonemenu__pop .mz-btn { margin-top: 8px; gap: 6px; }
+
+/* Notices, confirm, danger */
+.mz-notice { margin: 0 0 16px; align-items: center; }
+.mz-notice > span { flex: 1; }
+.mz-notice__close { flex: none; width: 44px; height: 44px; margin: -10px -10px -10px 0; border: 0; background: transparent; color: var(--c-purple); display: flex; align-items: center; justify-content: center; }
+.mz-btn--danger { background: #B23F00; border-color: #B23F00; color: #fff; }
+.mz-btn--danger-outline { color: #B23F00; border-color: #F0C9B5; }
+.mz-confirm { display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; background: #FFF4EE; border-radius: var(--r-md); font-size: 14px; line-height: 1.45; color: var(--c-text); width: 100%; }
+.mz-confirm__btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.mz-lyrics-back { align-self: flex-start; }
+
+/* My melodies: row + actions */
+.mz-mylist li { flex-direction: column; align-items: stretch; gap: 10px; }
+.mz-mylist__row { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.mz-mylist__more { display: flex; flex-wrap: wrap; gap: 8px; padding-left: 54px; animation: mz-in 150ms ease-out; }
+.mz-mylist__more .mz-btn { gap: 6px; }
+
 @media (max-width: 1100px) {
   .mz-topbar { padding: 12px 24px; }
   .mz-main { padding: 24px 24px 56px; }
@@ -237,6 +262,9 @@ button:disabled { cursor: not-allowed; }
 
 /* ---------- Phone (MobileScreens, 390 px) ---------- */
 @media (max-width: 767px) {
+  .mz-mylist__more { padding-left: 0; }
+  .mz-phonemenu__btn { min-height: 36px; }
+  .mz-phonemenu__pop { width: min(280px, calc(100vw - 32px)); }
   .mz-flowtools { margin: 0; padding: 10px 16px; background: #fff; border-bottom: 1px solid var(--c-line); }
   .mz-mylist { margin: 0; border-radius: 0; padding: 20px 16px 32px; }
   .mz-mylist__acts .mz-btn { padding: 0 12px; }

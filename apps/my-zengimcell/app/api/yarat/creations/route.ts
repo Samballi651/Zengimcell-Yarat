@@ -14,7 +14,7 @@ export async function GET() {
   const m = await requireMsisdn();
   if (typeof m !== 'string') return m;
   const list = [...db.creations.values()]
-    .filter((c) => c.msisdn === m)
+    .filter((c) => c.msisdn === m && !c.deletedAt)
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
     .slice(0, 20)
     .map((c) => { const s = withStatus(c); return { id: s.id, mode: s.mode, status: s.status, title: titleOf(c.mode, c.inputs), lang: c.inputs.lang ?? 'az', createdAt: s.createdAt, variants: s.variants }; });

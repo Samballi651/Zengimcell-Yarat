@@ -1,4 +1,5 @@
 'use client';
+import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Icon } from '@/components/Icon';
 import { OtpInput } from '@/components/OtpInput';
@@ -189,6 +190,10 @@ export function YaratWizard({ initialPhone, initialSubscribed, initialFree, init
   const [resumed, setResumed] = useState(false);
   const [restored, setRestored] = useState(false);
   const [saving, setSaving] = useState<string>();
+  const [menu, setMenu] = useState<string>();
+  const [confirmDel, setConfirmDel] = useState<string>();
+  const [notice, setNotice] = useState<string>();
+  const router = useRouter();
   const [creation, setCreation] = useState<Creation>();
   const [lyrics, setLyrics] = useState('');
   const [voice, setVoice] = useState<Voice>('ai_female');
@@ -266,6 +271,30 @@ export function YaratWizard({ initialPhone, initialSubscribed, initialFree, init
     setInputs(DEFAULT_INPUTS); setMode('musiqi'); setVoice('ai_female'); setServerMod(undefined); setResumed(false); setCode(''); setDevCode(undefined); setSmsLater(false);
     idem.current = typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID() : String(Math.random());
     setStep('describe');
+    setNotice(undefined);
+  }
+
+  /** Edit a finished melody: a new version with the same words opens at the lyrics step. */
+  async function editCreation(id: string) {
+    setMenu(undefined); setBusy(true); setError(undefined);
+    const r = await api<{ creation: Creation }>(`/yarat/creations/${id}/edit`, { method: 'POST' });
+    setBusy(false);
+    if (!r.ok) return setError(errText((r.data as { error?: string }).error));
+    const src = saved.find((x) => x.id === id);
+    await openCreation(r.data.creation.id);
+    if (src && src.status !== 'lyrics') setNotice(`«${src.title}» üçün yeni versiya. Sözləri, səsi və ya təsviri dəyiş, sonra yenidən yarat. Köhnə versiya siyahıda qalır${src.status === 'connected' ? ' və yenisini qoşana qədər işləyir' : ''}.`);
+    void loadSaved();
+  }
+
+  async function deleteCreation(id: string) {
+    setBusy(true); setError(undefined);
+    const r = await api<{ removedFromRingback: boolean }>(`/yarat/creations/${id}`, { method: 'DELETE' });
+    setBusy(false); setConfirmDel(undefined); setMenu(undefined);
+    if (!r.ok) return setError(errText((r.data as { error?: string }).error));
+    const title = saved.find((x) => x.id === id)?.title ?? 'Melodiya';
+    if (creation?.id === id) restart();
+    setNotice(r.data.removedFromRingback ? `«${title}» silindi və gözləmə siqnalından çıxarıldı. Zəng edənlər standart siqnalı eşidəcək.` : `«${title}» silindi.`);
+    void loadSaved();
   }
 
   async function download(kind: 'fragment' | 'full', variantId = variant, start = from, meta?: { mode: Mode; title: string }) {
@@ -312,6 +341,7 @@ export function YaratWizard({ initialPhone, initialSubscribed, initialFree, init
     if (!r.ok) return setError(errText(r.data.error));
     setPhone(r.data.phone); setSubscribed(r.data.subscribed); setFree(r.data.free); setPriceAzn(r.data.priceAzn);
     setDevCode(undefined); setCodeSent(false);
+    router.refresh(); // shows the number (and its log-out menu) in the header
     await loadSaved();
     await writeLyrics(true);
   }
@@ -464,6 +494,13 @@ export function YaratWizard({ initialPhone, initialSubscribed, initialFree, init
         </div>
       )}
 
+      {notice && (
+        <div className="mz-note mz-notice" role="status">
+          <Icon name="info" size={20} /><span>{notice}</span>
+          <button type="button" className="mz-notice__close" aria-label="Bağla" onClick={() => setNotice(undefined)}><Icon name="close" size={18} /></button>
+        </div>
+      )}
+
       <div className="mz-wizard">
         <section className="mz-stepcard" aria-live="polite">
           {step === 'describe' && (
@@ -553,6 +590,7 @@ export function YaratWizard({ initialPhone, initialSubscribed, initialFree, init
               <ModBox st={lyricsShown} text={lyrics} onClean={setLyrics} okText="Sözlər moderasiyadan keçdi" debug={testMode} />
               <div className="mz-field">
                 <label className="mz-label" htmlFor="lyrics">Sözləri oxu və istəsən düzəlt · {LANG_LABEL[lang]}</label>
+                <button type="button" className="mz-link mz-lyrics-back" onClick={() => setStep('describe')}>Təsviri, dili və ya janrı dəyiş</button>
                 <textarea id="lyrics" className={`mz-textarea mz-lyricsbox${lyricsBlocked ? ' is-error' : ''}`} value={lyrics} maxLength={1500} onChange={(e) => setLyrics(e.target.value)} />
                 <span className="mz-small">İstənilən sözü dəyişə bilərsən, hər düzəliş yenidən yoxlanılır. Bəyənmədin? «Yenidən yaz» başqa variant yazacaq.{testMode && creation.lyricsSource && <> · test: {creation.lyricsSource === 'ai' ? 'AI yazıb' : 'şablon'}</>}</span>
               </div>
@@ -700,28 +738,62 @@ export function YaratWizard({ initialPhone, initialSubscribed, initialFree, init
       {phone && saved.length > 0 && (
         <section className="mz-mylist" id="my-melodies" aria-labelledby="my-melodies-title">
           <h2 className="mz-h2" id="my-melodies-title">Mənim melodiyalarım</h2>
-          <p className="mz-small">İstənilən vaxt qayıdıb davam et, yenidən yüklə və ya ZəngimCELL-ə qoş.</p>
+          <p className="mz-small">İstənilən vaxt qayıdıb davam et, telefona yüklə, düzəliş et, sil və ya ZəngimCELL-ə qoş.</p>
           <ul>
             {saved.map((c) => {
               const ready = c.status === 'ready' || c.status === 'connected';
               const current = creation?.id === c.id;
+              const open = menu === c.id;
               return (
                 <li key={c.id} className={current ? 'is-current' : undefined}>
-                  <span className="mz-mylist__glyph" aria-hidden="true">{MODES.find((m) => m.id === c.mode)?.glyph}</span>
-                  <span className="mz-mylist__text">
-                    <strong>{c.title}</strong>
-                    <span>{MODE_TITLE[c.mode]} · {LANG_LABEL[c.lang] ?? c.lang} · <span className={`mz-status mz-status--${c.status}`}>{STATUS_LABEL[c.status] ?? c.status}</span></span>
-                  </span>
-                  <span className="mz-mylist__acts">
-                    {ready && c.variants[0] && (
-                      <button type="button" className="mz-iconbtn" aria-label={`${c.title}: telefona yüklə`} disabled={!!saving}
-                        onClick={() => download('fragment', c.variants[0].id, current ? from : 0, { mode: c.mode, title: c.title })}>
-                        <Icon name="download" size={18} />
+                  <div className="mz-mylist__row">
+                    <span className="mz-mylist__glyph" aria-hidden="true">{MODES.find((m) => m.id === c.mode)?.glyph}</span>
+                    <span className="mz-mylist__text">
+                      <strong>{c.title}</strong>
+                      <span>{MODE_TITLE[c.mode]} · {LANG_LABEL[c.lang] ?? c.lang} · <span className={`mz-status mz-status--${c.status}`}>{STATUS_LABEL[c.status] ?? c.status}</span></span>
+                    </span>
+                    <span className="mz-mylist__acts">
+                      {current ? <span className="mz-small">Açıqdır</span>
+                        : <button type="button" className="mz-btn mz-btn--outline mz-btn--sm mz-btn--round" onClick={() => { setMenu(undefined); void openCreation(c.id); }} disabled={busy}>{c.status === 'connected' ? 'Bax' : ready ? 'Qoş' : 'Davam et'}</button>}
+                      <button type="button" className="mz-iconbtn mz-iconbtn--light" aria-label={`${c.title}: digər əməliyyatlar`} aria-expanded={open} aria-controls={`mm-${c.id}`}
+                        onClick={() => { setMenu(open ? undefined : c.id); setConfirmDel(undefined); }}>
+                        <Icon name="more" size={20} />
                       </button>
-                    )}
-                    {!current && <button type="button" className="mz-btn mz-btn--outline mz-btn--sm mz-btn--round" onClick={() => openCreation(c.id)} disabled={busy}>{c.status === 'connected' ? 'Bax' : ready ? 'Qoş' : 'Davam et'}</button>}
-                    {current && <span className="mz-small">Açıqdır</span>}
-                  </span>
+                    </span>
+                  </div>
+                  {open && (
+                    <div className="mz-mylist__more" id={`mm-${c.id}`}>
+                      {confirmDel === c.id ? (
+                        <div className="mz-confirm" role="alertdialog" aria-labelledby={`del-${c.id}`}>
+                          <span id={`del-${c.id}`}><strong>«{c.title}» silinsin?</strong> {c.status === 'connected' ? 'Gözləmə siqnalından da çıxarılacaq, zəng edənlər standart siqnalı eşidəcək. ' : ''}Bunu geri qaytarmaq olmaz.</span>
+                          <div className="mz-confirm__btns">
+                            <button type="button" className="mz-btn mz-btn--danger mz-btn--sm" onClick={() => deleteCreation(c.id)} disabled={busy}>{busy ? 'Silinir…' : 'Bəli, sil'}</button>
+                            <button type="button" className="mz-btn mz-btn--outline mz-btn--sm" onClick={() => setConfirmDel(undefined)} disabled={busy} autoFocus>Ləğv et</button>
+                          </div>
+                        </div>
+                      ) : (
+                        <>
+                          {ready && c.variants[0] && (
+                            <button type="button" className="mz-btn mz-btn--outline mz-btn--sm" disabled={!!saving}
+                              onClick={() => download('fragment', c.variants[0].id, current ? from : 0, { mode: c.mode, title: c.title })}>
+                              <Icon name="download" size={18} />{saving ? 'Hazırlanır…' : 'Telefona yüklə'}
+                            </button>
+                          )}
+                          {c.status !== 'generating' && (
+                            <button type="button" className="mz-btn mz-btn--outline mz-btn--sm" onClick={() => editCreation(c.id)} disabled={busy}>
+                              <Icon name="edit" size={18} />Düzəliş et
+                            </button>
+                          )}
+                          {c.status !== 'generating' && (
+                            <button type="button" className="mz-btn mz-btn--outline mz-btn--sm mz-btn--danger-outline" onClick={() => setConfirmDel(c.id)} disabled={busy}>
+                              <Icon name="trash" size={18} />Sil
+                            </button>
+                          )}
+                          {c.status === 'generating' && <span className="mz-small">Hazırlanır. Hazır olandan sonra düzəliş edə və ya silə bilərsən.</span>}
+                        </>
+                      )}
+                    </div>
+                  )}
                 </li>
               );
             })}

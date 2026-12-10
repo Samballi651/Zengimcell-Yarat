@@ -42,6 +42,10 @@ export interface Creation {
   variants: { id: string; seed: number; status: 'pending' | 'ready' | 'failed' }[];
   generationStartedAt?: number;
   connectedAt?: string;
+  /** Set when the user deletes it. Kept, not removed, so billing and the monthly free count stay correct. */
+  deletedAt?: string;
+  /** The creation this one was copied from to be edited. */
+  editedFrom?: string;
   /** 'pending' when the AI classifier returned medium risk: a person must approve before connection. */
   review?: 'pending' | 'approved';
   reviewReason?: string;

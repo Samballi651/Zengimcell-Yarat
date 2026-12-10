@@ -10,7 +10,7 @@ export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }
   const { id } = await ctx.params;
   const owner = [...db.creations.values()].find((c) => c.variants.some((v) => v.id === id));
   const audio = db.audio.get(id);
-  if (!owner || owner.msisdn !== m || !audio) return fail('not_found', 404);
+  if (!owner || owner.msisdn !== m || owner.deletedAt || !audio) return fail('not_found', 404);
   const headers: Record<string, string> = { 'Content-Type': audio.contentType, 'Content-Length': String(audio.data.length), 'Cache-Control': 'private, max-age=3600', 'Accept-Ranges': 'none' };
   if (new URL(req.url).searchParams.get('download')) {
     const ext = audio.contentType.includes('wav') ? 'wav' : 'mp3';
