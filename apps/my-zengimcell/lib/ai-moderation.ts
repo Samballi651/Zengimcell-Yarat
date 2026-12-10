@@ -49,7 +49,7 @@ fragments: the exact substrings of the input that are the problem, copied charac
 
 const GEMINI_MODEL = () => process.env.GEMINI_MODERATION_MODEL ?? 'gemini-3.8-flash';
 // Used when the main model is overloaded (503) or rate-limited (429).
-const GEMINI_FALLBACK = () => process.env.GEMINI_FALLBACK_MODEL ?? 'gemini-2.5-flash';
+const GEMINI_FALLBACK = () => process.env.GEMINI_FALLBACK_MODEL ?? 'gemini-3.5-flash-lite';
 export const aiModerationEnabled = () => Boolean(process.env.GEMINI_API_KEY);
 
 // Gemini's safety filter blocked the text: treat it as clearly unacceptable.

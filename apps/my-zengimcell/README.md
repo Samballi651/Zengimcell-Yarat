@@ -39,7 +39,7 @@ Test rule: numbers ending in **0** start without a ZəngimCELL subscription (to 
 | `ELEVENLABS_API_KEY` | — | Turns on real generation. Keep it in the host's secret store, never in git. |
 | `GEMINI_API_KEY` | — | Turns on L2 AI moderation. Host secret store only. |
 | `GEMINI_MODERATION_MODEL` | `gemini-3.8-flash` | Model for L2 moderation. |
-| `GEMINI_FALLBACK_MODEL` | `gemini-2.5-flash` | Used when the main model is overloaded. |
+| `GEMINI_FALLBACK_MODEL` | `gemini-3.5-flash-lite` | Used when the main model is overloaded. |
 | `ELEVENLABS_VOICE_FEMALE` / `ELEVENLABS_VOICE_MALE` | — | Voice ids for Assistent TTS. |
 | `ELEVENLABS_MUSIC_MODEL` | `music_v2_5` | |
 | `ELEVENLABS_TTS_MODEL` | `eleven_v3` | |
