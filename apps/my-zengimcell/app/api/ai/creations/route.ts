@@ -5,7 +5,7 @@ import { moderateFull } from '@/lib/moderation';
 import { db, newId } from '@/lib/store';
 import type { Creation, Mode, Voice } from '@/lib/types';
 import { titleOf } from '@/lib/title';
-import { withStatus } from '@/lib/yarat';
+import { withStatus } from '@/lib/creations';
 
 const MODES: Mode[] = ['musiqi', 'seir', 'assistent'];
 

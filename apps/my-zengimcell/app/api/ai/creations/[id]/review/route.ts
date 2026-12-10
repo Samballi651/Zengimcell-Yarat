@@ -1,6 +1,6 @@
 import { fail, json, requireMsisdn } from '@/lib/api';
 import { mockOtpEnabled } from '@/lib/otp';
-import { ownedCreation, withStatus } from '@/lib/yarat';
+import { ownedCreation, withStatus } from '@/lib/creations';
 
 /** Test build only: stands in for the moderator who approves a text the AI marked as borderline. */
 export async function POST(_req: Request, ctx: { params: Promise<{ id: string }> }) {

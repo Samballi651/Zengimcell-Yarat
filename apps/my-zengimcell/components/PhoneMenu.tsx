@@ -21,7 +21,7 @@ export function PhoneMenu({ phone }: { phone: string }) {
   async function logout() {
     setBusy(true);
     await api('/auth/logout', { method: 'POST' });
-    try { localStorage.removeItem('yarat:draft:v1'); } catch { /* ignore */ }
+    try { localStorage.removeItem('zcai:draft:v1'); } catch { /* ignore */ }
     window.location.reload();
   }
 

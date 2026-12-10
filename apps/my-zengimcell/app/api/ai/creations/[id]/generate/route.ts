@@ -2,7 +2,7 @@ import { randomInt } from 'node:crypto';
 import { fail, json, requireMsisdn } from '@/lib/api';
 import { moderateFull } from '@/lib/moderation';
 import { newId } from '@/lib/store';
-import { ownedCreation, startGeneration, withStatus } from '@/lib/yarat';
+import { ownedCreation, startGeneration, withStatus } from '@/lib/creations';
 
 /** Only moderation-approved lyrics go to generation. Two variants (spec 06, step 6). */
 export async function POST(_req: Request, ctx: { params: Promise<{ id: string }> }) {

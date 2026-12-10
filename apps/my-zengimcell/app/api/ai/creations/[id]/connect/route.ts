@@ -1,10 +1,10 @@
 import { body, fail, json, requireMsisdn } from '@/lib/api';
 import { parseMsisdn } from '@/lib/msisdn';
 import { verifyOtp } from '@/lib/otp';
-import { formatAzn, nextYaratPrice } from '@/lib/pricing';
+import { formatAzn, nextCreationPrice } from '@/lib/pricing';
 import { db, getOrCreateSubscriber, newId, setActiveTone } from '@/lib/store';
 import type { Tone } from '@/lib/types';
-import { FRAGMENT_SECONDS, ownedCreation, VARIANT_SECONDS, withStatus } from '@/lib/yarat';
+import { FRAGMENT_SECONDS, ownedCreation, VARIANT_SECONDS, withStatus } from '@/lib/creations';
 
 const MODE_TITLE = { musiqi: 'Mahnı', seir: 'Şeir', assistent: 'Salamlama' } as const;
 
@@ -33,7 +33,7 @@ export async function POST(req: Request, ctx: { params: Promise<{ id: string }> 
   const key = String(b.idempotencyKey ?? '');
   const prev = key && db.charges.find((x) => x.idempotencyKey === key && x.creationId === c.id);
   if (c.status === 'connected') {
-    const tone = [...db.tones.values()].find((t) => t.msisdn === m && t.source === 'yarat' && t.id === c.id);
+    const tone = [...db.tones.values()].find((t) => t.msisdn === m && t.source === 'ai' && t.id === c.id);
     if (tone || prev) return json({ ok: true, tone, alreadyConnected: true });
     return fail('already_connected', 409);
   }
@@ -46,13 +46,13 @@ export async function POST(req: Request, ctx: { params: Promise<{ id: string }> 
   if (!v.ok) return fail(v.error, v.error === 'blocked' ? 429 : 400);
 
   const sub = getOrCreateSubscriber(m);
-  const price = nextYaratPrice(m, sub.subscribed);
+  const price = nextCreationPrice(m, sub.subscribed);
   // Charge at connection, not at generation (docs/08 §7). TODO(prod): DCB billing call.
   if (price.amountAzn > 0) {
     db.charges.push({ id: newId(), msisdn: m, creationId: c.id, amountAzn: price.amountAzn, idempotencyKey: key || newId(), createdAt: new Date().toISOString() });
   }
   const tone: Tone = {
-    id: c.id, msisdn: m, source: 'yarat', code: null,
+    id: c.id, msisdn: m, source: 'ai', code: null,
     title: `${MODE_TITLE[c.mode]}: ${(c.inputs.description || c.lyrics).split('\n')[0].slice(0, 40)}`,
     active: true, seed: variant.seed, mode: c.mode, lyrics: c.lyrics,
     fragmentStart: c.mode === 'assistent' ? 0 : Math.min(VARIANT_SECONDS - FRAGMENT_SECONDS, Math.max(0, Number(b.fragmentStart) || 0)), priceAzn: price.amountAzn,

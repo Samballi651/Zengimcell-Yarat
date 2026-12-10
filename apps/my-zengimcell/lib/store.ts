@@ -61,8 +61,8 @@ export function chargesThisMonth(msisdn: string, now = new Date()): Charge[] {
   return db.charges.filter((c) => c.msisdn === msisdn && c.createdAt.startsWith(ym));
 }
 
-/** Yarat creations connected this calendar month, paid or free. Deleting a tone does not return the free one. */
-export function yaratConnectedThisMonth(msisdn: string, now = new Date()): number {
+/** ZəngimCELL AI creations connected this calendar month, paid or free. Deleting a tone does not return the free one. */
+export function aiConnectedThisMonth(msisdn: string, now = new Date()): number {
   const ym = now.toISOString().slice(0, 7);
   return [...db.creations.values()].filter((c) => c.msisdn === msisdn && c.connectedAt?.startsWith(ym)).length;
 }

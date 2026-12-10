@@ -1,6 +1,6 @@
 import { fail, json, requireMsisdn } from '@/lib/api';
 import { db } from '@/lib/store';
-import { ownedCreation, withStatus } from '@/lib/yarat';
+import { ownedCreation, withStatus } from '@/lib/creations';
 
 export async function GET(_req: Request, ctx: { params: Promise<{ id: string }> }) {
   const m = await requireMsisdn();

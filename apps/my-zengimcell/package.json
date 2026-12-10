@@ -2,7 +2,7 @@
   "name": "my-zengimcell",
   "version": "0.1.0",
   "private": true,
-  "description": "MyZəngimCELL — personal subscriber cabinet and ZəngimCELL Yarat (dev build with mock backend)",
+  "description": "MyZəngimCELL — personal subscriber cabinet and ZəngimCELL AI (dev build with mock backend)",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

@@ -116,11 +116,11 @@ test('ai lyrics: templates when no key', async () => {
 
 test('delete keeps billing: a deleted connected melody still uses the free one', async () => {
   const { db } = await import('../lib/store');
-  const { nextYaratPrice } = await import('../lib/pricing');
-  const { ownedCreation } = await import('../lib/yarat');
+  const { nextCreationPrice } = await import('../lib/pricing');
+  const { ownedCreation } = await import('../lib/creations');
   const m = '994509998877';
   const now = new Date().toISOString();
   db.creations.set('del-1', { id: 'del-1', msisdn: m, mode: 'musiqi', inputs: {}, lyrics: 'x', voice: 'ai_female', status: 'connected', variants: [], createdAt: now, connectedAt: now, deletedAt: now });
   assert.equal(ownedCreation('del-1', m), null);
-  assert.equal(nextYaratPrice(m, true).free, false);
+  assert.equal(nextCreationPrice(m, true).free, false);
 });

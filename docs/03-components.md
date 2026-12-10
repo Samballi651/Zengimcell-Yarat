@@ -34,7 +34,7 @@ Class names match [`design/frontend-kit/reference/index.html`](../design/fronten
 - Only one melody plays at a time. Clicking the playing card pauses it.
 - `reference/app.js` fakes the timer; replace with real `timeupdate` / `ended` events. Preview length is a 30s placeholder.
 
-## Yarat components (from the Yarat canvas)
+## ZəngimCELL AI components (from the design canvas)
 
 | Component | Notes |
 |---|---|

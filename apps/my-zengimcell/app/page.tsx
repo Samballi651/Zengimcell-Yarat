@@ -1,18 +1,18 @@
 import { PhoneMenu } from '@/components/PhoneMenu';
-import { YaratWizard } from '@/components/YaratWizard';
+import { AiWizard } from '@/components/AiWizard';
 import { asset } from '@/lib/client';
 import { formatMsisdn } from '@/lib/msisdn';
 import { mockOtpEnabled } from '@/lib/otp';
-import { nextYaratPrice } from '@/lib/pricing';
+import { nextCreationPrice } from '@/lib/pricing';
 import { currentMsisdn } from '@/lib/session';
 import { getOrCreateSubscriber } from '@/lib/store';
 
 export const dynamic = 'force-dynamic';
 
-export default async function YaratPage() {
+export default async function AiPage() {
   const m = await currentMsisdn();
   const sub = m ? getOrCreateSubscriber(m) : null;
-  const price = m && sub ? nextYaratPrice(m, sub.subscribed) : null;
+  const price = m && sub ? nextCreationPrice(m, sub.subscribed) : null;
   return (
     <div className="mz-page">
       <header className="mz-topbar">
@@ -25,7 +25,7 @@ export default async function YaratPage() {
         {m && <PhoneMenu phone={formatMsisdn(m)} />}
       </header>
       <main className="mz-main" id="main">
-        <YaratWizard
+        <AiWizard
           initialPhone={m ? formatMsisdn(m) : null}
           initialSubscribed={sub?.subscribed ?? true}
           initialFree={price?.free ?? true}

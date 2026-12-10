@@ -1,6 +1,6 @@
-# ZəngimCELL Yarat — web app (dev build)
+# ZəngimCELL AI — web app (dev build)
 
-The Yarat wizard from [docs/06](../../docs/06-yarat-feature.md): a subscriber creates their own ringback tone in **Musiqi**, **Şeir** or **Assistent** mode. Built to be mounted later as a section of zengim.az (default path `/my`), on the ZəngimCELL design tokens from [`design/frontend-kit`](../../design/frontend-kit/).
+The ZəngimCELL AI wizard from [docs/06](../../docs/06-ai-feature.md): a subscriber creates their own ringback tone in **Musiqi**, **Şeir** or **Assistent** mode. Built to be mounted later as a section of zengim.az (default path `/my`), on the ZəngimCELL design tokens from [`design/frontend-kit`](../../design/frontend-kit/).
 
 **Stack:** Next.js 16 (App Router) + React 19 + TypeScript, plain CSS on `tokens.css`. All classes are prefixed `mz-` so they don't clash with the main site.
 
@@ -45,7 +45,7 @@ Test rule: numbers ending in **0** start without a ZəngimCELL subscription (to 
 | `ELEVENLABS_VOICE_FEMALE` / `ELEVENLABS_VOICE_MALE` | — | Voice ids for Assistent TTS. |
 | `ELEVENLABS_MUSIC_MODEL` | `music_v2_5` | |
 | `ELEVENLABS_TTS_MODEL` | `eleven_v3` | |
-| `YARAT_TRACK_SECONDS` / `NEXT_PUBLIC_YARAT_TRACK_SECONDS` | `45` | Generated length; the user picks a 30s window. Cost ≈ length × 2 variants. |
+| `AI_TRACK_SECONDS` / `NEXT_PUBLIC_AI_TRACK_SECONDS` (old `YARAT_*` names still read) | `45` | Generated length; the user picks a 30s window. Cost ≈ length × 2 variants. |
 
 ## Mounting into zengim.az
 

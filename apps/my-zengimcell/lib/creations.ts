@@ -3,7 +3,7 @@ import { db } from './store';
 import type { Creation } from './types';
 
 /** Full generated track length; the user picks a 30s window from it. Assistent: short greeting, no fragment step. */
-export const VARIANT_SECONDS = Number(process.env.YARAT_TRACK_SECONDS ?? 45);
+export const VARIANT_SECONDS = Number(process.env.AI_TRACK_SECONDS ?? process.env.YARAT_TRACK_SECONDS ?? 45);
 export const FRAGMENT_SECONDS = 30;
 export const ASSISTENT_SECONDS = 20;
 /** Expected generation time, used only to draw the progress bar. */
@@ -27,7 +27,7 @@ export function startGeneration(c: Creation) {
         db.audio.set(v.id, audio);
         v.status = 'ready';
       } catch (e) {
-        console.error('[yarat] variant failed', c.id, (e as Error).message);
+        console.error('[ai] variant failed', c.id, (e as Error).message);
         v.status = 'failed';
       }
     })();

@@ -1,11 +1,11 @@
-# 08 · Yarat — solution architecture
+# 08 · ZəngimCELL AI — solution architecture
 
 Proposed architecture (2026-12-10). To be agreed with Azercell and validated in a PoC.
 
 ## Overview
 
 ```
- zengim.az / Azercell self-care app (Yarat web wizard)
+ zengim.az / Azercell self-care app (ZəngimCELL AI web wizard)
                  │ HTTPS
           ┌──────▼──────┐
           │ API Gateway │  rate limits, anti-fraud, number-bound sessions
@@ -83,7 +83,7 @@ Docs: [Composition plans](https://elevenlabs.io/docs/eleven-api/guides/how-to/mu
 
 ## Testing the provider
 
-1. **Manual check (1–2 days).** Same 20 ready-made Azerbaijani lyrics (4–6 lines each) through the provider's own UI. Include hard letters (ə, ğ, ı, ö, ü, q, x, ç, ş), Yarat scenarios (birthday with a name, "I'll call back", "in a meeting", kids' song, joke), styles (pop, rap, ballad, meykhana, mugham-flavoured ethno, kids) and Şeir readings.
+1. **Manual check (1–2 days).** Same 20 ready-made Azerbaijani lyrics (4–6 lines each) through the provider's own UI. Include hard letters (ə, ğ, ı, ö, ü, q, x, ç, ş), ZəngimCELL AI scenarios (birthday with a name, "I'll call back", "in a meeting", kids' song, joke), styles (pop, rap, ballad, meykhana, mugham-flavoured ethno, kids) and Şeir readings.
 2. **Scoring (1–5):** Azerbaijani pronunciation (native speakers); intelligibility (Whisper WER vs source text); lyric accuracy; **sound over the phone** (re-encode to 8 kHz narrowband and listen); music quality; 30s fit; speed and stability. Blind test with 8–10 native speakers of different ages.
 3. **API check (~1 week):** exact lyrics, length control, latency, error rate, real price per track, voice cloning on 3–4 staff recordings with consent.
 4. **Vendor questions:** ringback use allowed? IP indemnity? Data location and no training on our data? Official Azerbaijani support in Music? Volume pricing (e.g. 50k tracks/month)?

@@ -15,7 +15,7 @@ const Answer = z.object({
   sections: z.array(z.object({ type: z.enum(['verse', 'chorus', 'poem', 'greeting']), lines: z.array(z.string()) })),
 });
 
-const SYSTEM = `You write the words for ZəngimCELL Yarat, a service where a mobile subscriber in Azerbaijan makes a personal ringback tone: what people hear while they wait for the subscriber to answer.
+const SYSTEM = `You write the words for ZəngimCELL AI, a service where a mobile subscriber in Azerbaijan makes a personal ringback tone: what people hear while they wait for the subscriber to answer.
 
 The words are the subscriber's personal message to whoever calls them: a way to express themselves (love, gratitude, a joke, motivation, a mood, a life motto, a wish). Do NOT write about phones, calls, ringing, waiting, "pick up", "answer me" or similar, unless the mode is "assistent" (a spoken greeting).
 
