@@ -2,7 +2,8 @@
 // With ELEVENLABS_API_KEY set, audio comes from ElevenLabs; without it a local synth stands in so
 // the flow can be tested end to end for free.
 import { synthWav } from './audio';
-import type { Mode, Voice } from './types';
+import { asLang } from './lyrics';
+import type { Lang, Mode, Voice } from './types';
 
 export interface Audio { data: Buffer; contentType: string; }
 
@@ -21,7 +22,7 @@ export const providerMode = () => (KEY() ? 'live' : 'mock');
 
 // Styles must be English tags; lyrics can be any language. No artist names (rejected by the API too).
 const GENRE: Record<string, string[]> = {
-  Pop: ['azerbaijani pop', 'catchy', 'modern production'],
+  Pop: ['pop', 'catchy', 'modern production'],
   Muğam: ['azerbaijani mugham', 'tar', 'kamancha', 'ethnic'],
   Rep: ['hip hop', 'rap', 'punchy drums'],
   Ballada: ['ballad', 'piano', 'emotional'],
@@ -46,18 +47,26 @@ function splitSections(lyrics: string): { name: string; lines: string[] }[] {
   return out.filter((s) => s.lines.length);
 }
 
-const SECTION_EN: Record<string, string> = { 'Bənd': 'Verse', 'Nəqərat': 'Chorus', 'Giriş': 'Intro', 'Körpü': 'Bridge' };
+const SECTION_EN: Record<string, string> = {
+  'Bənd': 'Verse', 'Nəqərat': 'Chorus', 'Giriş': 'Intro', 'Körpü': 'Bridge',
+  'Куплет': 'Verse', 'Припев': 'Chorus', 'Вступление': 'Intro', 'Бридж': 'Bridge',
+  'Kıta': 'Verse', 'Nakarat': 'Chorus', 'Köprü': 'Bridge',
+};
+const LANG_TAG: Record<Lang, string> = { az: 'azerbaijani language', ru: 'russian language', tr: 'turkish language' };
+const POP_TAG: Record<Lang, string> = { az: 'azerbaijani pop', ru: 'russian pop', tr: 'turkish pop' };
 
 /** ElevenLabs Music compose with a composition plan (music_v2_5 chunks): exact, approved lyrics only. */
 export function compositionPlan(r: GenerateRequest) {
   const voiceTag = r.voice === 'ai_male' ? 'male vocals' : 'female vocals';
   const sections = splitSections(r.lyrics);
   const total = r.seconds * 1000;
+  const lang = asLang(r.inputs.lang);
   let base: string[];
   if (r.mode === 'seir') {
-    base = [...(POEM_STYLE[r.inputs.style] ?? POEM_STYLE.Müasir), ...(POEM_MUSIC[r.inputs.music] ?? POEM_MUSIC.Tar), r.voice === 'ai_male' ? 'male narrator' : 'female narrator', 'spoken, not sung', 'azerbaijani language'];
+    base = [...(POEM_STYLE[r.inputs.style] ?? POEM_STYLE.Müasir), ...(POEM_MUSIC[r.inputs.music] ?? POEM_MUSIC.Tar), r.voice === 'ai_male' ? 'male narrator' : 'female narrator', 'spoken, not sung', LANG_TAG[lang]];
   } else {
-    base = [...(GENRE[r.inputs.genre] ?? GENRE.Pop), ...(MOOD[r.inputs.mood] ?? []), voiceTag, 'azerbaijani language', 'clear vocals'];
+    const genre = r.inputs.genre ?? 'Pop';
+    base = [...(genre === 'Pop' ? [POP_TAG[lang]] : []), ...(GENRE[genre] ?? GENRE.Pop), ...(MOOD[r.inputs.mood] ?? []), voiceTag, LANG_TAG[lang], 'clear vocals'];
   }
   const weights = sections.map((s) => Math.max(1, s.lines.length));
   const sum = weights.reduce((a, b) => a + b, 0) || 1;
@@ -116,13 +125,13 @@ export async function generateAudio(r: GenerateRequest): Promise<Audio> {
   if (!KEY()) return { data: synthWav(r.seed, r.seconds), contentType: 'audio/wav' };
 
   if (r.mode === 'assistent') {
-    // Eleven v3 TTS officially supports Azerbaijani.
+    // Eleven v3 TTS supports Azerbaijani, Russian and Turkish.
     const id = await voiceId(r.voice);
     if (!id) throw new Error('voice_not_configured');
     return eleven(`/v1/text-to-speech/${encodeURIComponent(id)}?output_format=mp3_44100_128`, {
       text: r.lyrics,
       model_id: process.env.ELEVENLABS_TTS_MODEL ?? 'eleven_v3',
-      language_code: 'az',
+      language_code: asLang(r.inputs.lang),
       seed: r.seed % 4294967295,
     });
   }
