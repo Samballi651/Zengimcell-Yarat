@@ -71,10 +71,15 @@ async function askGemini(text: string, kind: string, mode?: Mode): Promise<AiVer
 }
 
 const cache = new Map<string, AiVerdict>();
+let warnedOff = false;
 
 /** Returns null when AI moderation is off or the call failed (callers then rely on L1 only, fail-open for the dev build). */
 export async function aiModerate(text: string, kind: 'description' | 'name' | 'lyrics', mode?: Mode): Promise<AiVerdict | null> {
-  if (!aiModerationEnabled() || !text.trim()) return null;
+  if (!aiModerationEnabled()) {
+    if (!warnedOff) { warnedOff = true; console.warn('[ai-moderation] off: GEMINI_API_KEY is not set or empty'); }
+    return null;
+  }
+  if (!text.trim()) return null;
   const key = createHash('sha256').update(`${GEMINI_MODEL()}|${kind}|${mode}|${text}`).digest('hex');
   const hit = cache.get(key);
   if (hit) return hit;
