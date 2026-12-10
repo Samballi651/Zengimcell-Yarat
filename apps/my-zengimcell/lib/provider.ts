@@ -97,14 +97,29 @@ const VOICE_IDS: Record<Voice, string | undefined> = {
   ai_male: process.env.ELEVENLABS_VOICE_MALE,
 };
 
+let voiceCache: Promise<Record<Voice, string | undefined>> | null = null;
+
+/** Voice ids from env, else the first female / male voice on the account (cached). */
+async function voiceId(v: Voice): Promise<string | undefined> {
+  if (VOICE_IDS[v]) return VOICE_IDS[v];
+  voiceCache ??= (async () => {
+    const res = await fetch(`${API}/v1/voices`, { headers: { 'xi-api-key': KEY()! }, signal: AbortSignal.timeout(20_000) });
+    if (!res.ok) { console.error(`[provider] /v1/voices → ${res.status}`); voiceCache = null; return { ai_female: undefined, ai_male: undefined }; }
+    const { voices = [] } = (await res.json()) as { voices?: { voice_id: string; labels?: Record<string, string> }[] };
+    const by = (g: string) => voices.find((x) => x.labels?.gender?.toLowerCase() === g)?.voice_id ?? voices[0]?.voice_id;
+    return { ai_female: by('female'), ai_male: by('male') };
+  })();
+  return (await voiceCache)[v];
+}
+
 export async function generateAudio(r: GenerateRequest): Promise<Audio> {
   if (!KEY()) return { data: synthWav(r.seed, r.seconds), contentType: 'audio/wav' };
 
   if (r.mode === 'assistent') {
     // Eleven v3 TTS officially supports Azerbaijani.
-    const voiceId = VOICE_IDS[r.voice];
-    if (!voiceId) throw new Error('voice_not_configured');
-    return eleven(`/v1/text-to-speech/${encodeURIComponent(voiceId)}?output_format=mp3_44100_128`, {
+    const id = await voiceId(r.voice);
+    if (!id) throw new Error('voice_not_configured');
+    return eleven(`/v1/text-to-speech/${encodeURIComponent(id)}?output_format=mp3_44100_128`, {
       text: r.lyrics,
       model_id: process.env.ELEVENLABS_TTS_MODEL ?? 'eleven_v3',
       language_code: 'az',
