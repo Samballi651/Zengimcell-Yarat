@@ -75,3 +75,24 @@ test('moderateFull without an AI key falls back to the dictionary and labels the
   assert.equal(good.ok, true);
   assert.deepEqual(good.checked, ['l1']);
 });
+
+test('lyrics: a message in az / ru / tr, not a song about ringing', () => {
+  const base = { mode: 'musiqi' as const, description: '', genre: 'Pop', mood: 'Şən' };
+  const az = writeLyrics({ ...base, lang: 'az' });
+  const ru = writeLyrics({ ...base, lang: 'ru' });
+  const tr = writeLyrics({ ...base, lang: 'tr' });
+  assert.match(az, /^\[Bənd\]/); assert.match(ru, /^\[Куплет\]/); assert.match(tr, /^\[Kıta\]/);
+  assert.match(ru, /[а-я]/);
+  for (const l of [az, ru, tr]) assert.doesNotMatch(l, /zəng elə|telefonu götür|позвони|ara beni/i);
+  const plan = compositionPlan({ mode: 'musiqi', lyrics: ru, voice: 'ai_male', inputs: { genre: 'Pop', lang: 'ru' }, seconds: 45, seed: 2 });
+  assert.match(plan.chunks[0].text, /^\[Verse\]/);
+  assert.ok(plan.chunks[0].positive_styles.includes('russian language'));
+  assert.ok(plan.chunks[0].positive_styles.includes('russian pop'));
+  assert.match(writeLyrics({ mode: 'assistent', description: '', name: 'Ali', situation: 'is', lang: 'tr' }), /Merhaba/);
+});
+
+test('file names are safe ASCII', async () => {
+  const { fileName } = await import('../lib/title');
+  assert.equal(fileName('Həyat gözəldir, gülümsə', '30s', 'wav'), 'zengimcell-heyat-gozeldir-gulumse-30s.wav');
+  assert.equal(fileName('Привет мир', '', 'mp3'), 'zengimcell-privet-mir.mp3');
+});

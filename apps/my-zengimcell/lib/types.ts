@@ -1,5 +1,7 @@
 export type Mode = 'musiqi' | 'seir' | 'assistent';
 export type Voice = 'ai_female' | 'ai_male';
+/** Language of the words the caller hears. The UI itself stays Azerbaijani. */
+export type Lang = 'az' | 'ru' | 'tr';
 
 export interface Subscriber {
   msisdn: string;

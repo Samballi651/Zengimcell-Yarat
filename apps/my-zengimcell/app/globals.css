@@ -201,6 +201,33 @@ button:disabled { cursor: not-allowed; }
 .mz-done__title { margin: 0; background: var(--c-purple); color: #fff; font: 900 32px/1.1 var(--font-display); padding: 12px 18px; }
 
 /* ---------- Tablet ---------- */
+/* Come back / start over */
+.mz-flowtools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: -4px 0 16px; }
+.mz-flowtools__note { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--c-purple); }
+.mz-flowtools__acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-left: auto; }
+.mz-flowtools .mz-btn { gap: 6px; }
+
+/* Download to phone */
+.mz-download { display: flex; flex-direction: column; gap: 10px; padding: 16px; border: 2px solid var(--c-purple-20); border-radius: var(--r-md); }
+.mz-download__head { display: flex; align-items: center; gap: 8px; color: var(--c-purple); font-size: 15px; }
+.mz-download__btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.mz-download__btns .mz-btn { gap: 6px; }
+
+/* My melodies */
+.mz-mylist { margin-top: 24px; background: var(--bg-surface); border-radius: var(--r-lg); padding: 24px 28px; display: flex; flex-direction: column; gap: 8px; scroll-margin-top: 24px; }
+.mz-mylist ul { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; }
+.mz-mylist li { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px solid var(--c-line); }
+.mz-mylist li.is-current .mz-mylist__glyph { background: var(--c-purple); color: #fff; }
+.mz-mylist__glyph { width: 40px; height: 40px; flex: none; border-radius: 50%; background: var(--c-purple-10); color: var(--c-purple); display: flex; align-items: center; justify-content: center; font-weight: 800; }
+.mz-mylist__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.mz-mylist__text strong { font-size: 15px; color: var(--c-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mz-mylist__text > span { font-size: 13px; color: var(--c-caption); }
+.mz-mylist__acts { display: flex; align-items: center; gap: 8px; flex: none; }
+.mz-status { font-weight: 700; color: var(--c-text-muted); }
+.mz-status--ready { color: var(--c-purple); }
+.mz-status--connected { color: #4F5A00; }
+.mz-status--failed { color: #B23F00; }
+
 @media (max-width: 1100px) {
   .mz-topbar { padding: 12px 24px; }
   .mz-main { padding: 24px 24px 56px; }
@@ -210,6 +237,9 @@ button:disabled { cursor: not-allowed; }
 
 /* ---------- Phone (MobileScreens, 390 px) ---------- */
 @media (max-width: 767px) {
+  .mz-flowtools { margin: 0; padding: 10px 16px; background: #fff; border-bottom: 1px solid var(--c-line); }
+  .mz-mylist { margin: 0; border-radius: 0; padding: 20px 16px 32px; }
+  .mz-mylist__acts .mz-btn { padding: 0 12px; }
   body { background: #fff; }
   .mz-topbar { padding: 10px 16px; min-height: 0; gap: 12px; }
   .mz-topbar__brand img { width: 140px; }

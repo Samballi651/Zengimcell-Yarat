@@ -3,8 +3,10 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Icon } from '@/components/Icon';
 import { OtpInput } from '@/components/OtpInput';
 import { useAudio } from '@/components/useAudio';
-import { api, errText } from '@/lib/client';
-import type { Mode, Voice } from '@/lib/types';
+import { BASE, api, errText } from '@/lib/client';
+import { cutFragment, saveBlob } from '@/lib/ringtone';
+import { LANG_LABEL, MODE_TITLE, fileName, titleOf } from '@/lib/title';
+import type { Lang, Mode, Voice } from '@/lib/types';
 
 // Layout follows the Yarat canvas: Main (desktop) and MobileScreens (390 px).
 type Step = 'describe' | 'number' | 'lyrics' | 'generating' | 'choose' | 'connect' | 'done';
@@ -15,6 +17,12 @@ interface Creation {
   id: string; mode: Mode; lyrics: string; voice: Voice; status: string; progress: number; stage: string | null;
   variants: { id: string }[]; review?: 'pending' | 'approved'; reviewReason?: string; inputs?: Record<string, string>;
 }
+interface Saved { id: string; mode: Mode; status: string; title: string; lang: Lang; createdAt: string; variants: { id: string }[]; }
+/** Everything needed to come back to the same place after closing the page. */
+interface Draft { v: 1; step: Step; mode: Mode; inputs: Record<string, string>; creationId?: string; lyrics: string; voice: Voice; attempt: number; variant?: string; fragment: Record<string, number>; }
+const DRAFT_KEY = 'yarat:draft:v1';
+const DEFAULT_INPUTS: Record<string, string> = { description: '', name: '', lang: 'az', genre: 'Pop', mood: 'Şən', style: 'Müasir', music: 'Tar', situation: 'is', tone: 'Səmimi' };
+const STATUS_LABEL: Record<string, string> = { lyrics: 'Qaralama', generating: 'Hazırlanır', ready: 'Hazırdır', failed: 'Alınmadı', connected: 'Qoşulub' };
 
 const VARIANT_SECONDS = Number(process.env.NEXT_PUBLIC_YARAT_TRACK_SECONDS ?? 45);
 const ASSISTENT_SECONDS = 20;
@@ -22,14 +30,26 @@ const FRAGMENT_SECONDS = 30;
 const DESC_MAX = 300;
 
 const MODES: { id: Mode; title: string; text: string; glyph: string }[] = [
-  { id: 'musiqi', title: 'Musiqi', text: 'Sənin sözlərinlə mahnı', glyph: '♪' },
-  { id: 'seir', title: 'Şeir', text: 'Musiqi fonunda şeir', glyph: 'Ş' },
+  { id: 'musiqi', title: 'Musiqi', text: 'Mesajın mahnı olsun', glyph: '♪' },
+  { id: 'seir', title: 'Şeir', text: 'Mesajın şeir olsun', glyph: 'Ş' },
   { id: 'assistent', title: 'Assistent', text: 'Zəng edənlərə salamlama', glyph: 'A' },
 ];
-const IDEAS: Record<Mode, string[]> = {
-  musiqi: ['Anamın ad gününə təbrik', 'Sevdiyim insana mahnı', 'Zəng edənə zarafatla salam', 'Uşaqlar üçün şən mahnı'],
-  seir: ['Bahar və Bakı haqqında', 'Anaya sevgi', 'Dostluq haqqında'],
-  assistent: ['İclasdayam, geri zəng edəcəm', 'Sükan arxasındayam', 'Məzuniyyətdəyəm'],
+const IDEAS: Record<Lang, Record<Mode, string[]>> = {
+  az: {
+    musiqi: ['Həyat gözəldir, gülümsə', 'Sevdiyim insana: sən mənim hər şeyimsən', 'Dostlara: biz bir komandayıq', 'Bu gün əhvalım əladır', 'Anama minnətdarlıq'],
+    seir: ['Hər gün yeni bir başlanğıcdır', 'Anaya sevgi', 'Dostluq haqqında', 'Bahar və Bakı'],
+    assistent: ['İclasdayam, geri zəng edəcəm', 'Sükan arxasındayam', 'Məzuniyyətdəyəm'],
+  },
+  ru: {
+    musiqi: ['Жизнь прекрасна, улыбайся', 'Любимому человеку: ты мое всё', 'Друзьям: мы одна команда', 'Сегодня отличное настроение', 'Спасибо, мама'],
+    seir: ['Каждый день — новое начало', 'Любовь к маме', 'О дружбе', 'Весна и Баку'],
+    assistent: ['Я на встрече, перезвоню', 'Я за рулём', 'Я в отпуске'],
+  },
+  tr: {
+    musiqi: ['Hayat güzel, gülümse', 'Sevdiğime: sen benim her şeyimsin', 'Dostlara: biz bir takımız', 'Bugün keyfim yerinde', 'Anneme teşekkür'],
+    seir: ['Her gün yeni bir başlangıç', 'Anneye sevgi', 'Dostluk üzerine', 'Bahar ve Bakü'],
+    assistent: ['Toplantıdayım, geri arayacağım', 'Direksiyondayım', 'Tatildeyim'],
+  },
 };
 const OPTIONS = {
   genre: ['Pop', 'Muğam', 'Rep', 'Ballada', 'Meyxana', 'Uşaq'],
@@ -39,16 +59,17 @@ const OPTIONS = {
   situation: [['is', 'İş'], ['aile', 'Ailə'], ['dostlar', 'Dostlar'], ['bayram', 'Bayram']] as [string, string][],
   tone: ['Rəsmi', 'Səmimi', 'Zarafatlı'],
 };
-const STAGES = ['Təsvir', 'Sözlər və səs', 'Dinlə və seç', 'Qoşulma'];
+const STAGES = ['Mesaj', 'Sözlər və səs', 'Dinlə və yüklə', 'Qoşulma'];
+const LANGS: { id: Lang; label: string }[] = (['az', 'ru', 'tr'] as Lang[]).map((id) => ({ id, label: LANG_LABEL[id] }));
 const STAGE_OF: Record<Step, number> = { describe: 0, number: 0, lyrics: 1, generating: 2, choose: 2, connect: 3, done: 3 };
 const TIPS: Record<Step, string> = {
-  describe: 'Kimə və hansı münasibətlə olduğunu yaz: ad, xatirə, zarafat. Nə qədər konkret olsa, melodiya o qədər şəxsi alınar.',
+  describe: 'Sözlər zəng haqqında olmayacaq. Bu sənin zəng edənə mesajındır: sevgi, zarafat, motivasiya, təbrik. Nə qədər konkret olsa, o qədər şəxsi alınar.',
   number: 'Melodiya yalnız təsdiqlənmiş nömrəyə qoşula bilər. Bu, başqasının nömrəsinə melodiya qoyulmasının qarşısını alır.',
   lyrics: 'Adlar və tarixlər düz yazılıbmı, yoxla. Səs məhz bu mətni oxuyacaq.',
-  generating: 'Bu səhifədən çıxa bilərsən, hazır olanda SMS göndərəcəyik.',
-  choose: 'Hər iki variantı dinlə. Zəng edən yalnız seçdiyin 30 saniyəni eşidəcək.',
+  generating: 'Bu səhifədən çıxa bilərsən. Qayıdanda qaldığın yerdən davam edəcəksən.',
+  choose: 'Hər iki variantı dinlə. Bəyəndiyin hissəni telefona yüklə və ya ZəngimCELL-ə qoş: zəng edən seçdiyin 30 saniyəni eşidəcək.',
   connect: 'Kod yalnız qoşulmanı təsdiqləyir. Pul yalnız uğurlu qoşulmadan sonra tutulur.',
-  done: 'Bir dostundan zəng etməsini xahiş et və nəticəni yoxla.',
+  done: 'Bir dostundan zəng etməsini xahiş et və nəticəni yoxla. Melodiya «Mənim melodiyalarım» bölməsində qalır.',
 };
 const azn = (v: number) => `${v.toFixed(2).replace('.', ',')} AZN`;
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
@@ -163,7 +184,11 @@ export function YaratWizard({ initialPhone, initialSubscribed, initialFree, init
   const audio = useAudio();
   const [step, setStep] = useState<Step>('describe');
   const [mode, setMode] = useState<Mode>('musiqi');
-  const [inputs, setInputs] = useState<Record<string, string>>({ description: '', name: '', genre: 'Pop', mood: 'Şən', style: 'Müasir', music: 'Tar', situation: 'is', tone: 'Səmimi' });
+  const [inputs, setInputs] = useState<Record<string, string>>(DEFAULT_INPUTS);
+  const [saved, setSaved] = useState<Saved[]>([]);
+  const [resumed, setResumed] = useState(false);
+  const [restored, setRestored] = useState(false);
+  const [saving, setSaving] = useState<string>();
   const [creation, setCreation] = useState<Creation>();
   const [lyrics, setLyrics] = useState('');
   const [voice, setVoice] = useState<Voice>('ai_female');
@@ -189,7 +214,73 @@ export function YaratWizard({ initialPhone, initialSubscribed, initialFree, init
   const descBlocked = descShown.status === 'blocked' || nameMod.status === 'blocked';
   const lyricsBlocked = lyricsShown.status === 'blocked';
 
-  useEffect(() => { topRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' }); setError(undefined); }, [step]);
+  useEffect(() => { if (restored) topRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' }); setError(undefined); }, [step]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Come back to where the user left off (any step), even after closing the browser.
+  useEffect(() => {
+    let d: Draft | null = null;
+    try { d = JSON.parse(localStorage.getItem(DRAFT_KEY) ?? 'null'); } catch { /* ignore */ }
+    if (!d || d.v !== 1) { setRestored(true); return; }
+    setMode(d.mode); setInputs({ ...DEFAULT_INPUTS, ...d.inputs }); setLyrics(d.lyrics); setVoice(d.voice); setAttempt(d.attempt); setFragment(d.fragment ?? {});
+    if (!d.creationId || !initialPhone) { setRestored(true); if (d.inputs.description || d.inputs.name) setResumed(true); return; }
+    void openCreation(d.creationId, d).finally(() => setRestored(true));
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (!restored) return;
+    const d: Draft = { v: 1, step, mode, inputs, creationId: creation?.id, lyrics, voice, attempt, variant, fragment };
+    localStorage.setItem(DRAFT_KEY, JSON.stringify(d));
+  }, [restored, step, mode, inputs, creation?.id, lyrics, voice, attempt, variant, fragment]);
+
+  useEffect(() => { if (phone) void loadSaved(); }, [phone, step]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  async function loadSaved() {
+    const r = await api<{ creations: Saved[] }>('/yarat/creations');
+    if (r.ok) setSaved(r.data.creations);
+  }
+
+  /** Opens a saved creation at the step its status allows. */
+  async function openCreation(id: string, d?: Draft) {
+    audio.stop();
+    const r = await api<{ creation: Creation }>(`/yarat/creations/${id}`);
+    if (!r.ok) {
+      if (d) { setStep('describe'); setResumed(!!(d.inputs.description || d.inputs.name)); }
+      else setError('Bu melodiya artıq mövcud deyil.');
+      return;
+    }
+    const c = r.data.creation;
+    setCreation(c); setMode(c.mode); setVoice(c.voice); setCreationStatus(undefined); setResumed(true);
+    if (c.inputs) setInputs({ ...DEFAULT_INPUTS, ...c.inputs });
+    if (!d || c.status !== 'lyrics') setLyrics(c.lyrics);
+    const v = d?.variant && c.variants.some((x) => x.id === d.variant) ? d.variant : c.variants[0]?.id;
+    setVariant(v);
+    const next: Step = c.status === 'lyrics' ? 'lyrics' : c.status === 'generating' ? 'generating' : c.status === 'ready' ? 'choose' : c.status === 'connected' ? 'done' : 'lyrics';
+    if (c.status === 'failed') setCreationStatus('failed');
+    setStep(d?.step === 'connect' && next === 'choose' ? 'choose' : next);
+  }
+
+  /** Back to the first screen with a clean form. Nothing is lost: earlier creations stay in the list. */
+  function restart() {
+    audio.stop();
+    setCreation(undefined); setLyrics(''); setVariant(undefined); setFragment({}); setAttempt(0); setCreationStatus(undefined);
+    setInputs(DEFAULT_INPUTS); setMode('musiqi'); setVoice('ai_female'); setServerMod(undefined); setResumed(false); setCode(''); setDevCode(undefined); setSmsLater(false);
+    idem.current = typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID() : String(Math.random());
+    setStep('describe');
+  }
+
+  async function download(kind: 'fragment' | 'full', variantId = variant, start = from, meta?: { mode: Mode; title: string }) {
+    if (!variantId) return;
+    const t = meta?.title ?? title;
+    const src = `${BASE}/api/audio/${variantId}`;
+    setSaving(kind + variantId); setError(undefined);
+    try {
+      if (kind === 'full') { window.location.href = `${src}?download=1`; return; }
+      const isAssist = (meta?.mode ?? mode) === 'assistent';
+      saveBlob(await cutFragment(src, isAssist ? 0 : start, isAssist ? ASSISTENT_SECONDS : FRAGMENT_SECONDS), fileName(t, isAssist ? '' : '30s', 'wav'));
+    } catch {
+      setError('Faylı hazırlamaq alınmadı. «Tam versiya» ilə yükləməyə cəhd et.');
+    } finally { setTimeout(() => setSaving(undefined), 600); }
+  }
 
   // Poll generation status.
   useEffect(() => {
@@ -221,6 +312,7 @@ export function YaratWizard({ initialPhone, initialSubscribed, initialFree, init
     if (!r.ok) return setError(errText(r.data.error));
     setPhone(r.data.phone); setSubscribed(r.data.subscribed); setFree(r.data.free); setPriceAzn(r.data.priceAzn);
     setDevCode(undefined); setCodeSent(false);
+    await loadSaved();
     await writeLyrics(true);
   }
 
@@ -302,11 +394,8 @@ export function YaratWizard({ initialPhone, initialSubscribed, initialFree, init
   const fragLen = mode === 'assistent' ? total : FRAGMENT_SECONDS;
   const from = variant ? fragment[variant] ?? 0 : 0;
   const variantNo = creation ? creation.variants.findIndex((v) => v.id === variant) + 1 : 0;
-  const title = (() => {
-    if (mode === 'assistent') return inputs.name ? `${inputs.name}: salamlama` : 'Salamlama';
-    const d = inputs.description.trim();
-    return d ? d.charAt(0).toUpperCase() + d.slice(1, 42) + (d.length > 42 ? '…' : '') : modeInfo.title;
-  })();
+  const title = titleOf(mode, inputs);
+  const lang = (inputs.lang as Lang) || 'az';
   const reviewPending = creation?.review === 'pending';
   const lyricsTitle = mode === 'musiqi' ? 'Mahnının sözləri' : mode === 'seir' ? 'Şeirin sözləri' : 'Salamlamanın mətni';
   const head: Record<Step, { title: string; back?: () => void; count?: boolean }> = {
@@ -326,9 +415,9 @@ export function YaratWizard({ initialPhone, initialSubscribed, initialFree, init
   if (step === 'number' && !codeSent) bar = { label: 'SMS kodu göndər', act: () => requestLoginCode(), ok: !busy && phoneInput.replace(/\D/g, '').length >= 9, sec: 'Geri', secAct: () => setStep('describe') };
   if (step === 'number' && codeSent) bar = { label: busy ? 'Yoxlanılır…' : 'Təsdiqlə', act: () => verifyLogin(), ok: !busy && code.length === 4 };
   if (step === 'lyrics') bar = { label: busy ? 'Göndərilir…' : creationStatus === 'failed' ? 'Yenidən cəhd et' : 'Melodiyanı yarat', act: generate, ok: !busy && !lyricsBlocked && lyrics.trim().length >= 5, sec: 'Yenidən yaz', secAct: regenerate };
-  if (step === 'choose') bar = { label: `Gözləmə melodiyası et · ${priceLabel}`, act: startConnect, ok: !!variant && !busy && !reviewPending, hint: reviewPending ? 'Moderator təsdiqindən sonra' : free ? 'Bu ayın pulsuz melodiyası' : undefined };
+  if (step === 'choose') bar = { label: `ZəngimCELL-ə qoş · ${priceLabel}`, act: startConnect, ok: !!variant && !busy && !reviewPending, hint: reviewPending ? 'Moderator təsdiqindən sonra' : free ? 'Bu ayın pulsuz melodiyası' : undefined };
   if (step === 'connect') bar = { label: busy ? 'Qoşulur…' : 'Qoşulmanı təsdiqlə', act: () => connect(), ok: !busy && code.length === 4 };
-  if (step === 'done') bar = { label: 'Yenisini yarat', act: () => window.location.reload(), ok: true };
+  if (step === 'done') bar = { label: 'Yenisini yarat', act: restart, ok: true };
 
   return (
     <div className="mz-yarat" data-step={step} ref={topRef}>
@@ -337,11 +426,11 @@ export function YaratWizard({ initialPhone, initialSubscribed, initialFree, init
         <div className="mz-hero2__copy">
           <span className="mz-new">YENİ</span>
           <h1 className="mz-hero2__title">ZəngimCELL Yarat</h1>
-          <p className="mz-hero2__lead">Zəng edənlər siqnal əvəzinə sənin mahnını, şeirini və ya salamlamanı eşitsin.</p>
+          <p className="mz-hero2__lead">Zəng edənlər siqnal əvəzinə sənin mesajını eşitsin: mahnı, şeir və ya salamlama. Azərbaycanca, rusca və ya türkcə.</p>
         </div>
         <div className="mz-hero2__side">
           <div className="mz-hero2__chips"><span className="is-on">Ayda 1 melodiya pulsuz</span><span>Hər növbəti — 1,80 AZN</span></div>
-          <span className="mz-hero2__note">ZəngimCELL abunəçisi olmaq kifayətdir · hazır olması ~2 dəqiqə</span>
+          <span className="mz-hero2__note">Yarat, telefona yüklə, ZəngimCELL-ə qoş · istənilən vaxt qayıdıb yenidən başlaya bilərsən</span>
         </div>
       </section>
 
@@ -360,6 +449,20 @@ export function YaratWizard({ initialPhone, initialSubscribed, initialFree, init
         ))}
       </ol>
 
+      {(resumed || step !== 'describe' || saved.length > 0) && (
+        <div className="mz-flowtools">
+          {resumed && step !== 'done' ? <span className="mz-flowtools__note"><Icon name="check" size={16} />Qaldığın yerdən davam edirsən</span> : <span />}
+          <div className="mz-flowtools__acts">
+            {saved.length > 0 && <a className="mz-link" href="#my-melodies">Mənim melodiyalarım ({saved.length})</a>}
+            {(step !== 'describe' || inputs.description || inputs.name) && (
+              <button type="button" className="mz-btn mz-btn--outline mz-btn--sm mz-btn--round" onClick={restart} disabled={busy}>
+                <Icon name="refresh" size={16} />Yenidən başla
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+
       <div className="mz-wizard">
         <section className="mz-stepcard" aria-live="polite">
           {step === 'describe' && (
@@ -376,14 +479,20 @@ export function YaratWizard({ initialPhone, initialSubscribed, initialFree, init
                 <Segmented label="Rejim" value={mode} options={MODES.map((m) => ({ id: m.id, label: m.title }))} onChange={setMode} />
               </div>
 
+              <div className="mz-field">
+                <span className="mz-label">{mode === 'assistent' ? 'Salamlamanın dili' : 'Sözlərin dili'}</span>
+                <Segmented label="Dil" value={lang} onChange={(v) => set('lang', v)} options={LANGS} />
+                {lang !== 'az' && <span className="mz-small">Təsviri istənilən dildə yaza bilərsən, sözlər {lang === 'ru' ? 'rus' : 'türk'} dilində yazılacaq.</span>}
+              </div>
+
               {mode === 'assistent' && <Pills label="Kim zəng edir?" value={inputs.situation} options={OPTIONS.situation} onChange={(v) => set('situation', v)} />}
 
               <div className="mz-field">
-                <label className="mz-composer__title" htmlFor="desc">{mode === 'musiqi' ? 'Mahnı nə haqqında olsun?' : mode === 'seir' ? 'Şeir nə haqqında olsun?' : 'Nə demək istəyirsən?'}</label>
+                <label className="mz-composer__title" htmlFor="desc">{mode === 'assistent' ? 'Nə demək istəyirsən?' : 'Zəng edənə hansı mesajı çatdırmaq istəyirsən?'}</label>
                 <textarea id="desc" className={`mz-textarea mz-composer${descShown.status === 'blocked' ? ' is-error' : ''}`} rows={3} maxLength={DESC_MAX} value={inputs.description}
-                  placeholder={mode === 'musiqi' ? 'Məsələn: anamın 60 yaşı var, ona şən təbrik mahnısı' : mode === 'seir' ? 'Məsələn: bahar, Xəzər və evə dönüş' : 'Məsələn: iclasdayam, bir saata geri zəng edəcəm'}
+                  placeholder={mode === 'musiqi' ? 'Məsələn: həyat gözəldir, hər gün gülümsə' : mode === 'seir' ? 'Məsələn: dostluq hər şeydən dəyərlidir' : 'Məsələn: iclasdayam, bir saata geri zəng edəcəm'}
                   onChange={(e) => set('description', e.target.value)} aria-invalid={descShown.status === 'blocked'} aria-describedby="desc-help mod-box" />
-                <div id="desc-help" className="mz-composer__help"><span>Kimə, hansı münasibətlə, hansı əhvalla</span><span>{inputs.description.length} / {DESC_MAX}</span></div>
+                <div id="desc-help" className="mz-composer__help"><span>{mode === 'assistent' ? 'Qısa və aydın' : 'Zəng haqqında olmaq məcburi deyil: sevgi, zarafat, motivasiya'}</span><span>{inputs.description.length} / {DESC_MAX}</span></div>
               </div>
 
               <ModBox st={descShown} text={inputs.description} onClean={(v) => set('description', v)} okText="Təsvir qaydalara uyğundur" debug={testMode} />
@@ -392,15 +501,15 @@ export function YaratWizard({ initialPhone, initialSubscribed, initialFree, init
               )}
 
               <div className="mz-field">
-                <span className="mz-caption">İdeyalar — kliklə, doldurulsun</span>
+                <span className="mz-caption">Mesaj ideyaları: kliklə, doldurulsun</span>
                 <div className="mz-chips">
-                  {IDEAS[mode].map((i) => <button type="button" key={i} className="mz-chipbtn" onClick={() => set('description', i)}>{i}</button>)}
+                  {IDEAS[lang][mode].map((i) => <button type="button" key={i} className="mz-chipbtn" onClick={() => set('description', i)}>{i}</button>)}
                 </div>
               </div>
 
               <div className="mz-optgrid">
                 <div className="mz-field">
-                  <label className="mz-label" htmlFor="name">{mode === 'assistent' ? 'Adın (salamlamada səslənəcək)' : 'Kimin adı səslənsin?'} <span className="mz-optional">· istəyə görə</span></label>
+                  <label className="mz-label" htmlFor="name">{mode === 'assistent' ? 'Adın (salamlamada səslənəcək)' : 'Kimə ünvanlanır? Ad'} <span className="mz-optional">· istəyə görə</span></label>
                   <input id="name" className={`mz-input${nameMod.status === 'blocked' ? ' is-error' : ''}`} maxLength={40} value={inputs.name} onChange={(e) => set('name', e.target.value)} placeholder="Məsələn: Elvin" />
                 </div>
                 {mode === 'musiqi' && <><Pills label="Janr" value={inputs.genre} options={OPTIONS.genre} onChange={(v) => set('genre', v)} /><Pills label="Əhval" value={inputs.mood} options={OPTIONS.mood} onChange={(v) => set('mood', v)} /></>}
@@ -442,7 +551,7 @@ export function YaratWizard({ initialPhone, initialSubscribed, initialFree, init
             <>
               <ModBox st={lyricsShown} text={lyrics} onClean={setLyrics} okText="Sözlər moderasiyadan keçdi" debug={testMode} />
               <div className="mz-field">
-                <label className="mz-label" htmlFor="lyrics">Sözləri oxu və istəsən düzəlt</label>
+                <label className="mz-label" htmlFor="lyrics">Sözləri oxu və istəsən düzəlt · {LANG_LABEL[lang]}</label>
                 <textarea id="lyrics" className={`mz-textarea mz-lyricsbox${lyricsBlocked ? ' is-error' : ''}`} value={lyrics} maxLength={1500} onChange={(e) => setLyrics(e.target.value)} />
                 <span className="mz-small">İstənilən sözü dəyişə bilərsən, hər düzəliş yenidən yoxlanılır.</span>
               </div>
@@ -466,7 +575,7 @@ export function YaratWizard({ initialPhone, initialSubscribed, initialFree, init
               </div>
               <pre className="mz-lyrics">{lyrics}</pre>
               {smsLater
-                ? <div className="mz-note"><Icon name="check" size={20} /><span>Hazır olanda {phone} nömrəsinə SMS göndərəcəyik. (Test versiyasında SMS getmir, bu səhifəni açıq saxla.)</span></div>
+                ? <div className="mz-note"><Icon name="check" size={20} /><span>Hazır olanda {phone} nömrəsinə SMS göndərəcəyik. Səhifəni bağlaya bilərsən: qayıdanda melodiya burada olacaq. (Test versiyasında SMS getmir.)</span></div>
                 : <button type="button" className="mz-btn mz-btn--outline mz-btn--block" onClick={() => setSmsLater(true)}>Gözləmirəm, hazır olanda SMS göndər</button>}
             </>
           )}
@@ -511,6 +620,17 @@ export function YaratWizard({ initialPhone, initialSubscribed, initialFree, init
                   <Icon name="phone" size={18} />Zəngdə necə səslənir
                 </button>
               </div>
+
+              <div className="mz-download">
+                <div className="mz-download__head"><Icon name="download" size={20} /><strong>Telefona yüklə</strong></div>
+                <div className="mz-download__btns">
+                  <button type="button" className="mz-btn mz-btn--primary mz-btn--sm" onClick={() => download('fragment')} disabled={!!saving || reviewPending}>
+                    {saving === 'fragment' + variant ? 'Hazırlanır…' : mode === 'assistent' ? 'Salamlama · WAV' : `Zəng hissəsi · ${mmss(from)}–${mmss(from + fragLen)} · WAV`}
+                  </button>
+                  {mode !== 'assistent' && <button type="button" className="mz-btn mz-btn--outline mz-btn--sm" onClick={() => download('full')} disabled={!!saving || reviewPending}>Tam versiya</button>}
+                </div>
+                <span className="mz-small">{reviewPending ? 'Yükləmək moderator təsdiqindən sonra mümkün olacaq.' : 'Android: Parametrlər → Səs → Zəng melodiyası. iPhone: fayl «Fayllar»da saxlanır.'}</span>
+              </div>
             </>
           )}
 
@@ -540,6 +660,9 @@ export function YaratWizard({ initialPhone, initialSubscribed, initialFree, init
               <button type="button" className="mz-btn mz-btn--outline" onClick={() => audio.toggle(variant!, mode === 'assistent' ? 0 : from, mode === 'assistent' ? undefined : from + fragLen)}>
                 <Icon name={audio.playingId ? 'pause' : 'play'} size={18} />Melodiyanı dinlə
               </button>
+              <button type="button" className="mz-btn mz-btn--outline" onClick={() => download('fragment')} disabled={!!saving}>
+                <Icon name="download" size={18} />{saving ? 'Hazırlanır…' : 'Telefona yüklə'}
+              </button>
             </div>
           )}
 
@@ -563,7 +686,7 @@ export function YaratWizard({ initialPhone, initialSubscribed, initialFree, init
               <dt>Hissə</dt><dd>{variant && mode !== 'assistent' ? `${mmss(from)} – ${mmss(from + fragLen)}` : '—'}</dd>
               <dt>Nömrə</dt><dd className={phone ? 'is-lock' : 'is-muted'}>{phone ? <><Icon name="lock" size={14} />{phone}</> : 'SMS ilə təsdiqlənəcək'}</dd>
             </dl>
-            <div className="mz-summary__price"><span>Qoşulma</span><strong>{priceLabel}</strong></div>
+            <div className="mz-summary__price"><span>Qoşulma</span><strong>{step === 'done' ? 'Qoşulub' : priceLabel}</strong></div>
             <span className="mz-small">{free ? 'Bu ayın pulsuz melodiyası. Hər növbəti 1,80 AZN.' : 'Bu ayın pulsuz melodiyası istifadə olunub.'} Generasiya cəhdləri pulsuzdur.</span>
           </div>
           <div className="mz-summary">
@@ -572,6 +695,38 @@ export function YaratWizard({ initialPhone, initialSubscribed, initialFree, init
           </div>
         </aside>
       </div>
+
+      {phone && saved.length > 0 && (
+        <section className="mz-mylist" id="my-melodies" aria-labelledby="my-melodies-title">
+          <h2 className="mz-h2" id="my-melodies-title">Mənim melodiyalarım</h2>
+          <p className="mz-small">İstənilən vaxt qayıdıb davam et, yenidən yüklə və ya ZəngimCELL-ə qoş.</p>
+          <ul>
+            {saved.map((c) => {
+              const ready = c.status === 'ready' || c.status === 'connected';
+              const current = creation?.id === c.id;
+              return (
+                <li key={c.id} className={current ? 'is-current' : undefined}>
+                  <span className="mz-mylist__glyph" aria-hidden="true">{MODES.find((m) => m.id === c.mode)?.glyph}</span>
+                  <span className="mz-mylist__text">
+                    <strong>{c.title}</strong>
+                    <span>{MODE_TITLE[c.mode]} · {LANG_LABEL[c.lang] ?? c.lang} · <span className={`mz-status mz-status--${c.status}`}>{STATUS_LABEL[c.status] ?? c.status}</span></span>
+                  </span>
+                  <span className="mz-mylist__acts">
+                    {ready && c.variants[0] && (
+                      <button type="button" className="mz-iconbtn" aria-label={`${c.title}: telefona yüklə`} disabled={!!saving}
+                        onClick={() => download('fragment', c.variants[0].id, current ? from : 0, { mode: c.mode, title: c.title })}>
+                        <Icon name="download" size={18} />
+                      </button>
+                    )}
+                    {!current && <button type="button" className="mz-btn mz-btn--outline mz-btn--sm mz-btn--round" onClick={() => openCreation(c.id)} disabled={busy}>{c.status === 'connected' ? 'Bax' : ready ? 'Qoş' : 'Davam et'}</button>}
+                    {current && <span className="mz-small">Açıqdır</span>}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
     </div>
   );
 }
