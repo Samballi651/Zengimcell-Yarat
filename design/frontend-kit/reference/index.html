@@ -1,0 +1,1161 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zəngimcell kodları 2026 | Azercell ZəngimCELL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@700;800;900&display=swap">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+
+  <aside class="sidebar" aria-label="Yan panel">
+    <a class="sidebar__logo" href="/" aria-label="ZəngimCELL — ana səhifə"><img src="../logos/zengimcell-logo-transparent.png" alt="ZəngimCELL" width="184" height="39"></a>
+    <nav class="nav" aria-label="Əsas menyu">
+      <a class="nav-item" href="#new" aria-current="page"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 6.5v9M7.5 12h9"/></svg>Yenilər</a>
+      <a class="nav-item" href="#top"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V12a2 2 0 0 1 2-2"/><path d="M10.5 20V6a2 2 0 0 1 2-2a2 2 0 0 1 2 2v14"/><path d="M18 20v-7"/><path d="M3 20h18"/></svg>Top</a>
+      <a class="nav-item" href="#featured"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path stroke-linejoin="round" d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>Seçilmişlər</a>
+      <button class="nav-item" type="button" aria-expanded="true" aria-controls="cats"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="15" r="2.5"/><path d="M14 7h9"/></svg>Kateqoriyalar<svg class="icon nav-item__chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav-sub" id="cats"><a href="#patriot">Patriot</a><a href="#classic">Klassiklər</a><a href="#funny">Məzəli</a><a href="#film">Film/Serial</a><a href="#poem">Şeir</a><a href="#islam">İslam</a><a href="#turk">Türk</a><a href="#xarici">Xarici</a><a href="#rus">Rus</a><a href="#sanat">Peşə/Sənət</a></div>
+    </nav>
+    <div class="player" data-player>
+      <div class="player__row">
+        <div class="player__cover" aria-hidden="true" data-player-cover><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="15" r="2.5"/></svg></div>
+        <div class="player__meta">
+          <span class="player__label" data-player-label>Pleyer</span>
+          <span class="player__title" data-player-title>Melodiya seçin</span>
+        </div>
+      </div>
+      <div class="player__row">
+        <button class="player__btn" type="button" aria-label="Dinlə" data-player-toggle><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+        <div class="player__track">
+          <div class="player__bar"><span data-player-bar></span></div>
+          <div class="player__time"><span data-player-time>00:00</span><span>00:30</span></div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="content">
+    <header class="topbar">
+      <a class="topbar__logo" href="/" aria-label="ZəngimCELL — ana səhifə"><img src="../logos/zengimcell-logo-transparent.png" alt="ZəngimCELL" width="148" height="32"></a>
+      <button class="topbar__menu" type="button" aria-label="Menyu"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+      <nav class="topnav" aria-label="Xidmət">
+        <a href="/service-info">Xidmət haqqında</a>
+        <a href="/faq">FAQ</a>
+        <a href="/contacts">Əlaqə</a>
+      </nav>
+      <form class="search" role="search" action="/search">
+        <label class="sr-only" for="q">Melodiya, ifaçı və ya kod axtarın</label>
+        <input id="q" name="q" type="search" placeholder="Melodiya, ifaçı və ya kod" autocomplete="off">
+        <button type="submit" aria-label="Axtar"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg></button>
+      </form>
+    </header>
+    <nav class="chips" aria-label="Kateqoriyalar"><a href="#new" aria-current="page">Yenilər</a><a href="#top">Top</a><a href="#featured">Seçilmişlər</a><a href="#patriot">Patriot</a><a href="#classic">Klassiklər</a><a href="#funny">Məzəli</a><a href="#film">Film/Serial</a><a href="#poem">Şeir</a><a href="#islam">İslam</a><a href="#turk">Türk</a><a href="#xarici">Xarici</a><a href="#rus">Rus</a><a href="#sanat">Peşə/Sənət</a></nav>
+
+    <main class="main">
+      <section class="hero" aria-roledescription="carousel" aria-label="Kampaniyalar">
+        <svg class="hero__spark" aria-hidden="true" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid slice"><g fill="none" transform="rotate(-10 760 250)"><ellipse cx="780" cy="250" rx="560" ry="180" stroke="#7C6EB0" stroke-width="2"/><ellipse cx="800" cy="260" rx="470" ry="150" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="420 140 90 260 600 200"/><ellipse cx="760" cy="240" rx="520" ry="215" stroke="#7C6EB0" stroke-opacity=".7" stroke-width="16" stroke-dasharray="300 2600"/><ellipse cx="820" cy="270" rx="400" ry="120" stroke="#DED3E6" stroke-opacity=".35" stroke-width="8" stroke-dasharray="180 900 120 2000"/></g></svg>
+        <div class="hero__copy" aria-roledescription="slide" aria-label="1 / 3">
+          <span class="eyebrow">Yeni paket</span>
+          <h1 class="hero__title">İllik ZəngimCELL paketi artıq xidmətinizdə</h1>
+          <p class="hero__lead">10 ayın qiymətinə — 1 illik abunəlik. Melodiyanı il boyu pulsuz dəyişin.</p>
+          <div class="hero__actions">
+            <a class="btn-cta" href="/service-info">ƏTRAFLI <svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <p class="hero__how"><strong>*185*756716#YES</strong> yığın və ya <strong>756716</strong> kodunu <strong>6900</strong>-ə göndərin</p>
+          </div>
+        </div>
+        <div class="hero__visual" aria-hidden="true">
+          <div class="hero__card-back"></div>
+          <div class="hero__card">
+            <div class="hero__card-top"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3.5" y="5.5" width="16" height="15" rx="2.5"/><path d="M3.5 10h16M8 3v5M15 3v5M16.5 17h6M19.5 14v6"/></svg><span class="hero__card-tag">12 AY</span></div>
+            <div><div class="hero__card-big">1 illik</div><div class="hero__card-sub">ZəngimCELL abunəliyi</div></div>
+          </div>
+          <div class="price"><small>Cəmi</small><strong>18</strong><span>AZN</span></div>
+        </div>
+        <div class="carousel-ctrl">
+          <div class="dots" aria-hidden="true"><span class="is-active"></span><span></span><span></span></div>
+          <button class="arrow" type="button" aria-label="Əvvəlki slayd"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <button class="arrow arrow--next" type="button" aria-label="Növbəti slayd"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+      </section>
+
+      <section class="section" id="new" aria-labelledby="h-new">
+        <div class="section__head">
+          <h2 class="section__title" id="h-new">Yenilər</h2>
+          <a class="section__more" href="/new">Hamısını göstər <svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="grid">
+        <article class="track v-0" data-code="757567" data-title="Elgün Seyidov - Yoxsan Yanımda (nəqərat)" data-ini="ES">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/757567.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(2 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">ES</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Elgün Seyidov - Yoxsan Yanımda (nəqərat)" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/757567">
+            <span class="track__code">757567</span>
+            <span class="track__title">Elgün Seyidov - Yoxsan Yanımda (nəqərat)</span>
+          </a>
+        </article>
+        <article class="track v-1" data-code="757566" data-title="Miran - Dedim, Ey Gül (nəqərat)" data-ini="M">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/757566.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(-31 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">M</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Miran - Dedim, Ey Gül (nəqərat)" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/757566">
+            <span class="track__code">757566</span>
+            <span class="track__title">Miran - Dedim, Ey Gül (nəqərat)</span>
+          </a>
+        </article>
+        <article class="track v-2" data-code="757565" data-title="Kölgə - Günəşimsən (nəqərat)" data-ini="K">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/757565.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(6 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">K</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Kölgə - Günəşimsən (nəqərat)" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/757565">
+            <span class="track__code">757565</span>
+            <span class="track__title">Kölgə - Günəşimsən (nəqərat)</span>
+          </a>
+        </article>
+        <article class="track v-3" data-code="757564" data-title="Tacir Şahmalıoğlu, Şahmalı Taciroğlu - Zaman Qocaldır Məni (nəqərat)" data-ini="TŞ">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/757564.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(-27 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">TŞ</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Tacir Şahmalıoğlu, Şahmalı Taciroğlu - Zaman Qocaldır Məni (nəqərat)" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/757564">
+            <span class="track__code">757564</span>
+            <span class="track__title">Tacir Şahmalıoğlu, Şahmalı Taciroğlu - Zaman Qocaldır Məni (nəqərat)</span>
+          </a>
+        </article>
+        <article class="track v-0" data-code="757563" data-title="İntiqam Kərimov - Ata Ocağı (nəqərat)" data-ini="İK">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/757563.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(10 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">İK</span>
+            <button class="track__play" type="button" aria-label="Dinlə: İntiqam Kərimov - Ata Ocağı (nəqərat)" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/757563">
+            <span class="track__code">757563</span>
+            <span class="track__title">İntiqam Kərimov - Ata Ocağı (nəqərat)</span>
+          </a>
+        </article>
+        <article class="track v-1" data-code="757562" data-title="Rəsul Əfəndiyev - Yaman Vurulmuşam (nəqərat)" data-ini="RƏ">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/757562.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(-23 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">RƏ</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Rəsul Əfəndiyev - Yaman Vurulmuşam (nəqərat)" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/757562">
+            <span class="track__code">757562</span>
+            <span class="track__title">Rəsul Əfəndiyev - Yaman Vurulmuşam (nəqərat)</span>
+          </a>
+        </article>
+        </div>
+      </section>
+      <section class="section" id="top" aria-labelledby="h-top">
+        <div class="section__head">
+          <h2 class="section__title" id="h-top">Top</h2>
+          <a class="section__more" href="/top">Hamısını göstər <svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="grid">
+        <article class="track v-1" data-code="740651" data-title="Şəhid Xudayar Yusifzadə - Vətən yaxşıdır (Dastana döndü)" data-ini="ŞX">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/740651.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(14 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">ŞX</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Şəhid Xudayar Yusifzadə - Vətən yaxşıdır (Dastana döndü)" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/740651">
+            <span class="track__code">740651</span>
+            <span class="track__title">Şəhid Xudayar Yusifzadə - Vətən yaxşıdır (Dastana döndü)</span>
+          </a>
+        </article>
+        <article class="track v-2" data-code="735659" data-title="Əli Əsgər Məmmədov - Qəlb atəşi (tarda ifa)" data-ini="ƏƏ">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/735659.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(-19 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">ƏƏ</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Əli Əsgər Məmmədov - Qəlb atəşi (tarda ifa)" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/735659">
+            <span class="track__code">735659</span>
+            <span class="track__title">Əli Əsgər Məmmədov - Qəlb atəşi (tarda ifa)</span>
+          </a>
+        </article>
+        <article class="track v-3" data-code="730805" data-title="Azercell - Bu nömrəyə zəng çatmır (original) (2019)" data-ini="A">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/730805.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(18 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">A</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Azercell - Bu nömrəyə zəng çatmır (original) (2019)" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/730805">
+            <span class="track__code">730805</span>
+            <span class="track__title">Azercell - Bu nömrəyə zəng çatmır (original) (2019)</span>
+          </a>
+        </article>
+        <article class="track v-0" data-code="741811" data-title="Pünhan Piriyev - Kimi ağladırsan, dünya? (1-ci bənd, nəqərat)" data-ini="PP">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/741811.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(-15 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">PP</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Pünhan Piriyev - Kimi ağladırsan, dünya? (1-ci bənd, nəqərat)" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/741811">
+            <span class="track__code">741811</span>
+            <span class="track__title">Pünhan Piriyev - Kimi ağladırsan, dünya? (1-ci bənd, nəqərat)</span>
+          </a>
+        </article>
+        <article class="track v-1" data-code="743407" data-title="Tural Sədalı - Qoca dünya (nəqərat)" data-ini="TS">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/743407.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(22 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">TS</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Tural Sədalı - Qoca dünya (nəqərat)" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/743407">
+            <span class="track__code">743407</span>
+            <span class="track__title">Tural Sədalı - Qoca dünya (nəqərat)</span>
+          </a>
+        </article>
+        <article class="track v-2" data-code="777431" data-title="Səssizlik - Sükut" data-ini="S">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/777431.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(-11 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">S</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Səssizlik - Sükut" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/777431">
+            <span class="track__code">777431</span>
+            <span class="track__title">Səssizlik - Sükut</span>
+          </a>
+        </article>
+        </div>
+      </section>
+      <section class="section" id="featured" aria-labelledby="h-featured">
+        <div class="section__head">
+          <h2 class="section__title" id="h-featured">Seçilmişlər</h2>
+          <a class="section__more" href="/featured">Hamısını göstər <svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="grid">
+        <article class="track v-2" data-code="757451" data-title="Namiq Qasimov - Özün bilərsən" data-ini="NQ">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/757451.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(26 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">NQ</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Namiq Qasimov - Özün bilərsən" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/757451">
+            <span class="track__code">757451</span>
+            <span class="track__title">Namiq Qasimov - Özün bilərsən</span>
+          </a>
+        </article>
+        <article class="track v-3" data-code="757448" data-title="Vəfa Şərifova, Afşin Azəri - Kim idi o (nəqərat)" data-ini="VŞ">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/757448.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(-7 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">VŞ</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Vəfa Şərifova, Afşin Azəri - Kim idi o (nəqərat)" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/757448">
+            <span class="track__code">757448</span>
+            <span class="track__title">Vəfa Şərifova, Afşin Azəri - Kim idi o (nəqərat)</span>
+          </a>
+        </article>
+        <article class="track v-0" data-code="757445" data-title="Türkan Vəlizadə - Etmə (nəqərat)" data-ini="TV">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/757445.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(30 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">TV</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Türkan Vəlizadə - Etmə (nəqərat)" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/757445">
+            <span class="track__code">757445</span>
+            <span class="track__title">Türkan Vəlizadə - Etmə (nəqərat)</span>
+          </a>
+        </article>
+        <article class="track v-1" data-code="757442" data-title="Bako - Dərdli qadın (nəqərat)" data-ini="B">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/757442.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(-3 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">B</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Bako - Dərdli qadın (nəqərat)" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/757442">
+            <span class="track__code">757442</span>
+            <span class="track__title">Bako - Dərdli qadın (nəqərat)</span>
+          </a>
+        </article>
+        <article class="track v-2" data-code="757454" data-title="Şəbnəm Tovuzlu - Ürəyim (nəqərat)" data-ini="ŞT">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/757454.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(34 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">ŞT</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Şəbnəm Tovuzlu - Ürəyim (nəqərat)" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/757454">
+            <span class="track__code">757454</span>
+            <span class="track__title">Şəbnəm Tovuzlu - Ürəyim (nəqərat)</span>
+          </a>
+        </article>
+        <article class="track v-3" data-code="757429" data-title="DÖNGƏ - Məktub (nəqərat)" data-ini="D">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/757429.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(1 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">D</span>
+            <button class="track__play" type="button" aria-label="Dinlə: DÖNGƏ - Məktub (nəqərat)" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/757429">
+            <span class="track__code">757429</span>
+            <span class="track__title">DÖNGƏ - Məktub (nəqərat)</span>
+          </a>
+        </article>
+        </div>
+      </section>
+      <section class="section" id="patriot" aria-labelledby="h-patriot">
+        <div class="section__head">
+          <h2 class="section__title" id="h-patriot">Patriot</h2>
+          <a class="section__more" href="/patriot">Hamısını göstər <svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="grid">
+        <article class="track v-3" data-code="757503" data-title="Sami Yusuf - Qarabağımsan (Land of the Nightingales)" data-ini="SY">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/757503.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(-32 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">SY</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Sami Yusuf - Qarabağımsan (Land of the Nightingales)" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/757503">
+            <span class="track__code">757503</span>
+            <span class="track__title">Sami Yusuf - Qarabağımsan (Land of the Nightingales)</span>
+          </a>
+        </article>
+        <article class="track v-0" data-code="757430" data-title="Pəriyar - Salam, Əsgər (nəqərat)" data-ini="P">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/757430.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(5 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">P</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Pəriyar - Salam, Əsgər (nəqərat)" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/757430">
+            <span class="track__code">757430</span>
+            <span class="track__title">Pəriyar - Salam, Əsgər (nəqərat)</span>
+          </a>
+        </article>
+        <article class="track v-1" data-code="757317" data-title="Heydər Əliyev - Mən bu torpaqda doğulmuşam" data-ini="HƏ">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/757317.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(-28 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">HƏ</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Heydər Əliyev - Mən bu torpaqda doğulmuşam" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/757317">
+            <span class="track__code">757317</span>
+            <span class="track__title">Heydər Əliyev - Mən bu torpaqda doğulmuşam</span>
+          </a>
+        </article>
+        <article class="track v-2" data-code="757242" data-title="Rüfət Axundov - Azərbaycan Oğluyam (nəqərat)" data-ini="RA">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/757242.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(9 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">RA</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Rüfət Axundov - Azərbaycan Oğluyam (nəqərat)" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/757242">
+            <span class="track__code">757242</span>
+            <span class="track__title">Rüfət Axundov - Azərbaycan Oğluyam (nəqərat)</span>
+          </a>
+        </article>
+        <article class="track v-3" data-code="757153" data-title="El Vino - Zəfər Addımı (nəqərat)" data-ini="EV">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/757153.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(-24 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">EV</span>
+            <button class="track__play" type="button" aria-label="Dinlə: El Vino - Zəfər Addımı (nəqərat)" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/757153">
+            <span class="track__code">757153</span>
+            <span class="track__title">El Vino - Zəfər Addımı (nəqərat)</span>
+          </a>
+        </article>
+        <article class="track v-0" data-code="757143" data-title="Ramil Qasımov - Azərbaycanım (nəqərat)" data-ini="RQ">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/757143.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(13 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">RQ</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Ramil Qasımov - Azərbaycanım (nəqərat)" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/757143">
+            <span class="track__code">757143</span>
+            <span class="track__title">Ramil Qasımov - Azərbaycanım (nəqərat)</span>
+          </a>
+        </article>
+        </div>
+      </section>
+      <section class="section" id="classic" aria-labelledby="h-classic">
+        <div class="section__head">
+          <h2 class="section__title" id="h-classic">Klassiklər</h2>
+          <a class="section__more" href="/classic">Hamısını göstər <svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="grid">
+        <article class="track v-0" data-code="746460" data-title="Franz Liszt - Oh Lieb, so lang du lieben kannst (Liebestraume)" data-ini="FL">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/746460.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(-20 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">FL</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Franz Liszt - Oh Lieb, so lang du lieben kannst (Liebestraume)" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/746460">
+            <span class="track__code">746460</span>
+            <span class="track__title">Franz Liszt - Oh Lieb, so lang du lieben kannst (Liebestraume)</span>
+          </a>
+        </article>
+        <article class="track v-1" data-code="745942" data-title="Fikrət Əmirov - &quot;1001 Gecə&quot; Baleti (Şəhrizadın Bayramı)" data-ini="FƏ">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/745942.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(17 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">FƏ</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Fikrət Əmirov - &quot;1001 Gecə&quot; Baleti (Şəhrizadın Bayramı)" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/745942">
+            <span class="track__code">745942</span>
+            <span class="track__title">Fikrət Əmirov - &quot;1001 Gecə&quot; Baleti (Şəhrizadın Bayramı)</span>
+          </a>
+        </article>
+        <article class="track v-2" data-code="745499" data-title="Wolfgang Amadeus Mozart - Requiem in D Minor, K. 626: (Lacrimosa)" data-ini="WA">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/745499.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(-16 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">WA</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Wolfgang Amadeus Mozart - Requiem in D Minor, K. 626: (Lacrimosa)" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/745499">
+            <span class="track__code">745499</span>
+            <span class="track__title">Wolfgang Amadeus Mozart - Requiem in D Minor, K. 626: (Lacrimosa)</span>
+          </a>
+        </article>
+        <article class="track v-3" data-code="745029" data-title="Paul Allan Cooper-James - Gnossienne No.1" data-ini="PA">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/745029.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(21 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">PA</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Paul Allan Cooper-James - Gnossienne No.1" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/745029">
+            <span class="track__code">745029</span>
+            <span class="track__title">Paul Allan Cooper-James - Gnossienne No.1</span>
+          </a>
+        </article>
+        <article class="track v-0" data-code="744871" data-title="Qara Qarayev - Don Kixotun ölümü" data-ini="QQ">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/744871.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(-12 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">QQ</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Qara Qarayev - Don Kixotun ölümü" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/744871">
+            <span class="track__code">744871</span>
+            <span class="track__title">Qara Qarayev - Don Kixotun ölümü</span>
+          </a>
+        </article>
+        <article class="track v-1" data-code="741076" data-title="Yefim Bronfman - Excerpt from Piano Concerto #3 in D Minor, Op. 30" data-ini="YB">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/741076.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(25 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">YB</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Yefim Bronfman - Excerpt from Piano Concerto #3 in D Minor, Op. 30" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/741076">
+            <span class="track__code">741076</span>
+            <span class="track__title">Yefim Bronfman - Excerpt from Piano Concerto #3 in D Minor, Op. 30</span>
+          </a>
+        </article>
+        </div>
+      </section>
+      <section class="section" id="funny" aria-labelledby="h-funny">
+        <div class="section__head">
+          <h2 class="section__title" id="h-funny">Məzəli</h2>
+          <a class="section__more" href="/funny">Hamısını göstər <svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="grid">
+        <article class="track v-1" data-code="756368" data-title="Chinese Phone Toy Song - Ayaya" data-ini="CP">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/756368.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(-8 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">CP</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Chinese Phone Toy Song - Ayaya" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/756368">
+            <span class="track__code">756368</span>
+            <span class="track__title">Chinese Phone Toy Song - Ayaya</span>
+          </a>
+        </article>
+        <article class="track v-2" data-code="755693" data-title="Bu nömrəyə zəng çatmır" data-ini="BN">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/755693.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(29 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">BN</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Bu nömrəyə zəng çatmır" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/755693">
+            <span class="track__code">755693</span>
+            <span class="track__title">Bu nömrəyə zəng çatmır</span>
+          </a>
+        </article>
+        <article class="track v-3" data-code="755284" data-title="Kutu ma kutu" data-ini="KM">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/755284.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(-4 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">KM</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Kutu ma kutu" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/755284">
+            <span class="track__code">755284</span>
+            <span class="track__title">Kutu ma kutu</span>
+          </a>
+        </article>
+        <article class="track v-0" data-code="754455" data-title="MəmişXan - Gedib mamana demə (nəqərat)" data-ini="M">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/754455.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(33 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">M</span>
+            <button class="track__play" type="button" aria-label="Dinlə: MəmişXan - Gedib mamana demə (nəqərat)" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/754455">
+            <span class="track__code">754455</span>
+            <span class="track__title">MəmişXan - Gedib mamana demə (nəqərat)</span>
+          </a>
+        </article>
+        <article class="track v-1" data-code="754350" data-title="Şirin (Nicat Rəhimov) - İyi bak kendine (1-ci bənd, nəqərat)" data-ini="ŞN">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/754350.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(0 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">ŞN</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Şirin (Nicat Rəhimov) - İyi bak kendine (1-ci bənd, nəqərat)" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/754350">
+            <span class="track__code">754350</span>
+            <span class="track__title">Şirin (Nicat Rəhimov) - İyi bak kendine (1-ci bənd, nəqərat)</span>
+          </a>
+        </article>
+        <article class="track v-2" data-code="753947" data-title="Fərda Amin - Neynirsüz?! (bənd)" data-ini="FA">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/753947.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(-33 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">FA</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Fərda Amin - Neynirsüz?! (bənd)" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/753947">
+            <span class="track__code">753947</span>
+            <span class="track__title">Fərda Amin - Neynirsüz?! (bənd)</span>
+          </a>
+        </article>
+        </div>
+      </section>
+      <section class="section" id="film" aria-labelledby="h-film">
+        <div class="section__head">
+          <h2 class="section__title" id="h-film">Film/Serial</h2>
+          <a class="section__more" href="/film">Hamısını göstər <svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="grid">
+        <article class="track v-2" data-code="757559" data-title="K-f &quot;44&quot; - Leytmotiv" data-ini="K4">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/757559.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(4 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">K4</span>
+            <button class="track__play" type="button" aria-label="Dinlə: K-f &quot;44&quot; - Leytmotiv" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/757559">
+            <span class="track__code">757559</span>
+            <span class="track__title">K-f &quot;44&quot; - Leytmotiv</span>
+          </a>
+        </article>
+        <article class="track v-3" data-code="757052" data-title="t-s &quot;Mikrorayon&quot; - DREK, AMAL&#x27; - Gec Qayıtmaram (nəqərat)" data-ini="TM">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/757052.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(-29 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">TM</span>
+            <button class="track__play" type="button" aria-label="Dinlə: t-s &quot;Mikrorayon&quot; - DREK, AMAL&#x27; - Gec Qayıtmaram (nəqərat)" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/757052">
+            <span class="track__code">757052</span>
+            <span class="track__title">t-s &quot;Mikrorayon&quot; - DREK, AMAL&#x27; - Gec Qayıtmaram (nəqərat)</span>
+          </a>
+        </article>
+        <article class="track v-0" data-code="755783" data-title="k-f - &quot;Park&quot;" data-ini="K">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/755783.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(8 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">K</span>
+            <button class="track__play" type="button" aria-label="Dinlə: k-f - &quot;Park&quot;" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/755783">
+            <span class="track__code">755783</span>
+            <span class="track__title">k-f - &quot;Park&quot;</span>
+          </a>
+        </article>
+        <article class="track v-1" data-code="754641" data-title="k-f &quot;Generalın Planı&quot; - Nurlan Nuriyev - Generalın Planı" data-ini="KG">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/754641.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(-25 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">KG</span>
+            <button class="track__play" type="button" aria-label="Dinlə: k-f &quot;Generalın Planı&quot; - Nurlan Nuriyev - Generalın Planı" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/754641">
+            <span class="track__code">754641</span>
+            <span class="track__title">k-f &quot;Generalın Planı&quot; - Nurlan Nuriyev - Generalın Planı</span>
+          </a>
+        </article>
+        <article class="track v-2" data-code="754155" data-title="k-f &quot;Soyuq Günəş&quot; - Vüsal Namazlı - Yarqunat (başlanğıc)" data-ini="KS">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/754155.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(12 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">KS</span>
+            <button class="track__play" type="button" aria-label="Dinlə: k-f &quot;Soyuq Günəş&quot; - Vüsal Namazlı - Yarqunat (başlanğıc)" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/754155">
+            <span class="track__code">754155</span>
+            <span class="track__title">k-f &quot;Soyuq Günəş&quot; - Vüsal Namazlı - Yarqunat (başlanğıc)</span>
+          </a>
+        </article>
+        <article class="track v-3" data-code="753110" data-title="t-s &quot;Həzrəti Yusif&quot; - Jenerik (2)" data-ini="TH">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/753110.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(-21 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">TH</span>
+            <button class="track__play" type="button" aria-label="Dinlə: t-s &quot;Həzrəti Yusif&quot; - Jenerik (2)" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/753110">
+            <span class="track__code">753110</span>
+            <span class="track__title">t-s &quot;Həzrəti Yusif&quot; - Jenerik (2)</span>
+          </a>
+        </article>
+        </div>
+      </section>
+      <section class="section" id="poem" aria-labelledby="h-poem">
+        <div class="section__head">
+          <h2 class="section__title" id="h-poem">Şeir</h2>
+          <a class="section__more" href="/poem">Hamısını göstər <svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="grid">
+        <article class="track v-3" data-code="757507" data-title="Ata haqqında" data-ini="AH">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/757507.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(16 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">AH</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Ata haqqında" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/757507">
+            <span class="track__code">757507</span>
+            <span class="track__title">Ata haqqında</span>
+          </a>
+        </article>
+        <article class="track v-0" data-code="757506" data-title="Məncə, bu dünyada iki dostun var" data-ini="MB">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/757506.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(-17 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">MB</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Məncə, bu dünyada iki dostun var" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/757506">
+            <span class="track__code">757506</span>
+            <span class="track__title">Məncə, bu dünyada iki dostun var</span>
+          </a>
+        </article>
+        <article class="track v-1" data-code="757505" data-title="İslam Qədirli - Sonuncu ölən ümidlərdir" data-ini="İQ">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/757505.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(20 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">İQ</span>
+            <button class="track__play" type="button" aria-label="Dinlə: İslam Qədirli - Sonuncu ölən ümidlərdir" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/757505">
+            <span class="track__code">757505</span>
+            <span class="track__title">İslam Qədirli - Sonuncu ölən ümidlərdir</span>
+          </a>
+        </article>
+        <article class="track v-2" data-code="757443" data-title="Vahid Əziz - Bağrın oda düşər hicran əlindən" data-ini="VƏ">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/757443.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(-13 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">VƏ</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Vahid Əziz - Bağrın oda düşər hicran əlindən" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/757443">
+            <span class="track__code">757443</span>
+            <span class="track__title">Vahid Əziz - Bağrın oda düşər hicran əlindən</span>
+          </a>
+        </article>
+        <article class="track v-3" data-code="757309" data-title="Yanıram indi" data-ini="Yİ">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/757309.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(24 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">Yİ</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Yanıram indi" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/757309">
+            <span class="track__code">757309</span>
+            <span class="track__title">Yanıram indi</span>
+          </a>
+        </article>
+        <article class="track v-0" data-code="757307" data-title="Bağbandan min dəfə bağ vəfalıymış" data-ini="BM">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/757307.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(-9 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">BM</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Bağbandan min dəfə bağ vəfalıymış" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/757307">
+            <span class="track__code">757307</span>
+            <span class="track__title">Bağbandan min dəfə bağ vəfalıymış</span>
+          </a>
+        </article>
+        </div>
+      </section>
+      <section class="section" id="islam" aria-labelledby="h-islam">
+        <div class="section__head">
+          <h2 class="section__title" id="h-islam">İslam</h2>
+          <a class="section__more" href="/islam">Hamısını göstər <svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="grid">
+        <article class="track v-0" data-code="757444" data-title="Hacı Möhübbət Həbibi - Ay Kərbəla" data-ini="HM">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/757444.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(28 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">HM</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Hacı Möhübbət Həbibi - Ay Kərbəla" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/757444">
+            <span class="track__code">757444</span>
+            <span class="track__title">Hacı Möhübbət Həbibi - Ay Kərbəla</span>
+          </a>
+        </article>
+        <article class="track v-1" data-code="757418" data-title="Ahmed Bukhatir - Taweel Al Shawq" data-ini="AB">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/757418.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(-5 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">AB</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Ahmed Bukhatir - Taweel Al Shawq" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/757418">
+            <span class="track__code">757418</span>
+            <span class="track__title">Ahmed Bukhatir - Taweel Al Shawq</span>
+          </a>
+        </article>
+        <article class="track v-2" data-code="757313" data-title="Fadıl Aydın - İki gözümün çiçeği (şeir)" data-ini="FA">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/757313.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(32 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">FA</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Fadıl Aydın - İki gözümün çiçeği (şeir)" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/757313">
+            <span class="track__code">757313</span>
+            <span class="track__title">Fadıl Aydın - İki gözümün çiçeği (şeir)</span>
+          </a>
+        </article>
+        <article class="track v-3" data-code="756739" data-title="Mərhəmət sahibi Allah" data-ini="MS">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/756739.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(-1 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">MS</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Mərhəmət sahibi Allah" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/756739">
+            <span class="track__code">756739</span>
+            <span class="track__title">Mərhəmət sahibi Allah</span>
+          </a>
+        </article>
+        <article class="track v-0" data-code="756729" data-title="Pərviz Huseyni - Bu Hüseyn kimdi belə Şahlıq edir" data-ini="PH">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/756729.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(-34 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">PH</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Pərviz Huseyni - Bu Hüseyn kimdi belə Şahlıq edir" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/756729">
+            <span class="track__code">756729</span>
+            <span class="track__title">Pərviz Huseyni - Bu Hüseyn kimdi belə Şahlıq edir</span>
+          </a>
+        </article>
+        <article class="track v-1" data-code="756564" data-title="Samerlan Hilali - Biz Əli aşiqiyik (2-ci bənd)" data-ini="SH">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/756564.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(3 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">SH</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Samerlan Hilali - Biz Əli aşiqiyik (2-ci bənd)" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/756564">
+            <span class="track__code">756564</span>
+            <span class="track__title">Samerlan Hilali - Biz Əli aşiqiyik (2-ci bənd)</span>
+          </a>
+        </article>
+        </div>
+      </section>
+      <section class="section" id="turk" aria-labelledby="h-turk">
+        <div class="section__head">
+          <h2 class="section__title" id="h-turk">Türk</h2>
+          <a class="section__more" href="/turk">Hamısını göstər <svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="grid">
+        <article class="track v-1" data-code="757492" data-title="Eypio - Şahidim" data-ini="E">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/757492.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(-30 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">E</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Eypio - Şahidim" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/757492">
+            <span class="track__code">757492</span>
+            <span class="track__title">Eypio - Şahidim</span>
+          </a>
+        </article>
+        <article class="track v-2" data-code="757491" data-title="manifest - TRALALA" data-ini="M">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/757491.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(7 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">M</span>
+            <button class="track__play" type="button" aria-label="Dinlə: manifest - TRALALA" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/757491">
+            <span class="track__code">757491</span>
+            <span class="track__title">manifest - TRALALA</span>
+          </a>
+        </article>
+        <article class="track v-3" data-code="757424" data-title="BLOK3 - Sebebi yar (nəqərat)" data-ini="B">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/757424.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(-26 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">B</span>
+            <button class="track__play" type="button" aria-label="Dinlə: BLOK3 - Sebebi yar (nəqərat)" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/757424">
+            <span class="track__code">757424</span>
+            <span class="track__title">BLOK3 - Sebebi yar (nəqərat)</span>
+          </a>
+        </article>
+        <article class="track v-0" data-code="757423" data-title="BLOK3 - Sebebi yar (bənd)" data-ini="B">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/757423.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(11 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">B</span>
+            <button class="track__play" type="button" aria-label="Dinlə: BLOK3 - Sebebi yar (bənd)" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/757423">
+            <span class="track__code">757423</span>
+            <span class="track__title">BLOK3 - Sebebi yar (bənd)</span>
+          </a>
+        </article>
+        <article class="track v-1" data-code="757311" data-title="Pinhani - Sakinleştim" data-ini="P">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/757311.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(-22 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">P</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Pinhani - Sakinleştim" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/757311">
+            <span class="track__code">757311</span>
+            <span class="track__title">Pinhani - Sakinleştim</span>
+          </a>
+        </article>
+        <article class="track v-2" data-code="757310" data-title="Halit Bilgiç - Sevdanı ört üstüme" data-ini="HB">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/757310.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(15 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">HB</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Halit Bilgiç - Sevdanı ört üstüme" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/757310">
+            <span class="track__code">757310</span>
+            <span class="track__title">Halit Bilgiç - Sevdanı ört üstüme</span>
+          </a>
+        </article>
+        </div>
+      </section>
+      <section class="section" id="xarici" aria-labelledby="h-xarici">
+        <div class="section__head">
+          <h2 class="section__title" id="h-xarici">Xarici</h2>
+          <a class="section__more" href="/xarici">Hamısını göstər <svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="grid">
+        <article class="track v-2" data-code="757542" data-title="Fairouz - Konna Netlaka (2)" data-ini="F">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/757542.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(-18 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">F</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Fairouz - Konna Netlaka (2)" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/757542">
+            <span class="track__code">757542</span>
+            <span class="track__title">Fairouz - Konna Netlaka (2)</span>
+          </a>
+        </article>
+        <article class="track v-3" data-code="757541" data-title="Fairouz - Konna Netlaka" data-ini="F">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/757541.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(19 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">F</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Fairouz - Konna Netlaka" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/757541">
+            <span class="track__code">757541</span>
+            <span class="track__title">Fairouz - Konna Netlaka</span>
+          </a>
+        </article>
+        <article class="track v-0" data-code="757342" data-title="HUGEL, Imael Angel, Ultra Naté - Movin&#x27; To The Sun" data-ini="HI">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/757342.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(-14 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">HI</span>
+            <button class="track__play" type="button" aria-label="Dinlə: HUGEL, Imael Angel, Ultra Naté - Movin&#x27; To The Sun" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/757342">
+            <span class="track__code">757342</span>
+            <span class="track__title">HUGEL, Imael Angel, Ultra Naté - Movin&#x27; To The Sun</span>
+          </a>
+        </article>
+        <article class="track v-1" data-code="757145" data-title="DA TI - Take Me There" data-ini="DT">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/757145.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(23 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">DT</span>
+            <button class="track__play" type="button" aria-label="Dinlə: DA TI - Take Me There" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/757145">
+            <span class="track__code">757145</span>
+            <span class="track__title">DA TI - Take Me There</span>
+          </a>
+        </article>
+        <article class="track v-2" data-code="757135" data-title="Cheb Rezki - Ana Al Ghaltan" data-ini="CR">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/757135.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(-10 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">CR</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Cheb Rezki - Ana Al Ghaltan" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/757135">
+            <span class="track__code">757135</span>
+            <span class="track__title">Cheb Rezki - Ana Al Ghaltan</span>
+          </a>
+        </article>
+        <article class="track v-3" data-code="757039" data-title="ANOTR, 54 Ultra - Talk To You" data-ini="A5">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/757039.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(27 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">A5</span>
+            <button class="track__play" type="button" aria-label="Dinlə: ANOTR, 54 Ultra - Talk To You" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/757039">
+            <span class="track__code">757039</span>
+            <span class="track__title">ANOTR, 54 Ultra - Talk To You</span>
+          </a>
+        </article>
+        </div>
+      </section>
+      <section class="section" id="rus" aria-labelledby="h-rus">
+        <div class="section__head">
+          <h2 class="section__title" id="h-rus">Rus</h2>
+          <a class="section__more" href="/rus">Hamısını göstər <svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="grid">
+        <article class="track v-3" data-code="756668" data-title="NAVAI - Больше, чем ближе" data-ini="N">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/756668.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(-6 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">N</span>
+            <button class="track__play" type="button" aria-label="Dinlə: NAVAI - Больше, чем ближе" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/756668">
+            <span class="track__code">756668</span>
+            <span class="track__title">NAVAI - Больше, чем ближе</span>
+          </a>
+        </article>
+        <article class="track v-0" data-code="756517" data-title="SLAVA MARLOW - По глазам" data-ini="SM">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/756517.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(31 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">SM</span>
+            <button class="track__play" type="button" aria-label="Dinlə: SLAVA MARLOW - По глазам" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/756517">
+            <span class="track__code">756517</span>
+            <span class="track__title">SLAVA MARLOW - По глазам</span>
+          </a>
+        </article>
+        <article class="track v-1" data-code="755224" data-title="MACAN - L" data-ini="M">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/755224.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(-2 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">M</span>
+            <button class="track__play" type="button" aria-label="Dinlə: MACAN - L" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/755224">
+            <span class="track__code">755224</span>
+            <span class="track__title">MACAN - L</span>
+          </a>
+        </article>
+        <article class="track v-2" data-code="755143" data-title="AY YOLA - Homay" data-ini="AY">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/755143.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(-35 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">AY</span>
+            <button class="track__play" type="button" aria-label="Dinlə: AY YOLA - Homay" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/755143">
+            <span class="track__code">755143</span>
+            <span class="track__title">AY YOLA - Homay</span>
+          </a>
+        </article>
+        <article class="track v-3" data-code="754959" data-title="Fuad, Lil dozhd - Я Азербайджанец" data-ini="FL">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/754959.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(2 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">FL</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Fuad, Lil dozhd - Я Азербайджанец" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/754959">
+            <span class="track__code">754959</span>
+            <span class="track__title">Fuad, Lil dozhd - Я Азербайджанец</span>
+          </a>
+        </article>
+        <article class="track v-0" data-code="754758" data-title="Betsy, Мария Янковская - Sigma Boy (Сигма Бой)" data-ini="BМ">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/754758.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(-31 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">BМ</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Betsy, Мария Янковская - Sigma Boy (Сигма Бой)" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/754758">
+            <span class="track__code">754758</span>
+            <span class="track__title">Betsy, Мария Янковская - Sigma Boy (Сигма Бой)</span>
+          </a>
+        </article>
+        </div>
+      </section>
+      <section class="section" id="sanat" aria-labelledby="h-sanat">
+        <div class="section__head">
+          <h2 class="section__title" id="h-sanat">Peşə/Sənət</h2>
+          <a class="section__more" href="/sanat">Hamısını göstər <svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="grid">
+        <article class="track v-0" data-code="757421" data-title="İradə İbrahimova - Vətənimdir (nəqərat)" data-ini="İİ">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/757421.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(6 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">İİ</span>
+            <button class="track__play" type="button" aria-label="Dinlə: İradə İbrahimova - Vətənimdir (nəqərat)" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/757421">
+            <span class="track__code">757421</span>
+            <span class="track__title">İradə İbrahimova - Vətənimdir (nəqərat)</span>
+          </a>
+        </article>
+        <article class="track v-1" data-code="757350" data-title="Siz Şamaxı Dövlət Regional Kolleci tələbəsinə zəng etmisiniz" data-ini="SŞ">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/757350.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(-27 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">SŞ</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Siz Şamaxı Dövlət Regional Kolleci tələbəsinə zəng etmisiniz" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/757350">
+            <span class="track__code">757350</span>
+            <span class="track__title">Siz Şamaxı Dövlət Regional Kolleci tələbəsinə zəng etmisiniz</span>
+          </a>
+        </article>
+        <article class="track v-2" data-code="757349" data-title="Siz Bakı Avrasiya Kolleci tələbəsinə zəng etmisiniz" data-ini="SB">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/757349.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(10 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">SB</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Siz Bakı Avrasiya Kolleci tələbəsinə zəng etmisiniz" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/757349">
+            <span class="track__code">757349</span>
+            <span class="track__title">Siz Bakı Avrasiya Kolleci tələbəsinə zəng etmisiniz</span>
+          </a>
+        </article>
+        <article class="track v-3" data-code="756853" data-title="Siz su sızmaları və kanalizasiya təmizlənməsi xidmətinə zəng etmisiniz" data-ini="SS">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/756853.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(-23 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">SS</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Siz su sızmaları və kanalizasiya təmizlənməsi xidmətinə zəng etmisiniz" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/756853">
+            <span class="track__code">756853</span>
+            <span class="track__title">Siz su sızmaları və kanalizasiya təmizlənməsi xidmətinə zəng etmisiniz</span>
+          </a>
+        </article>
+        <article class="track v-0" data-code="756850" data-title="Siz kadrlar şöbəsinə zəng etmisiniz" data-ini="SK">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/756850.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(14 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">SK</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Siz kadrlar şöbəsinə zəng etmisiniz" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/756850">
+            <span class="track__code">756850</span>
+            <span class="track__title">Siz kadrlar şöbəsinə zəng etmisiniz</span>
+          </a>
+        </article>
+        <article class="track v-1" data-code="756849" data-title="Siz VIP abunəçi xidmətinin menecerinə zəng etmisiniz" data-ini="SV">
+          <div class="track__cover">
+            <!-- When the cover exists: <img src="/music_images/756849.jpg" alt="" loading="lazy"> -->
+            <svg class="spark" aria-hidden="true" viewBox="0 0 160 160"><g fill="none" stroke="currentColor" transform="rotate(-19 80 80)"><ellipse cx="96" cy="96" rx="92" ry="44" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="96" cy="100" rx="70" ry="30" stroke-opacity=".7" stroke-width="5" stroke-dasharray="60 400"/></g></svg>
+            <span class="track__ini" aria-hidden="true">SV</span>
+            <button class="track__play" type="button" aria-label="Dinlə: Siz VIP abunəçi xidmətinin menecerinə zəng etmisiniz" aria-pressed="false"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          </div>
+          <a class="track__link" href="/music/756849">
+            <span class="track__code">756849</span>
+            <span class="track__title">Siz VIP abunəçi xidmətinin menecerinə zəng etmisiniz</span>
+          </a>
+        </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" id="request">
+      <div class="footer__row">
+        <a class="footer__logo" href="/" aria-label="ZəngimCELL — ana səhifə"><img src="../logos/zengimcell-logo-transparent.png" alt="ZəngimCELL" width="196" height="42"></a>
+        <nav class="topnav" style="display:flex" aria-label="Alt menyu">
+          <a href="/service-info">Xidmət haqqında</a>
+          <a href="/faq">FAQ</a>
+          <a href="/contacts">Əlaqə</a>
+        </nav>
+        <div class="footer__partners">
+          <span class="footer__label">Tərəfdaşlar</span>
+          <img class="logo-azercell" src="../logos/azercell-logo-purple.png" alt="Azercell" width="107" height="34">
+          <span class="footer__divider" aria-hidden="true"></span>
+          <img class="logo-dsc" src="../logos/dsc-logo.png" alt="DSC — Digital Services Company" width="74" height="52">
+        </div>
+      </div>
+      <div class="footer__legal">© ZəngimCELL</div>
+    </footer>
+  </div>
+</div>
+
+<div class="player player--mobile" data-player>
+  <div class="player__cover" aria-hidden="true" data-player-cover><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="15" r="2.5"/></svg></div>
+  <div class="player__meta">
+    <span class="player__label" data-player-label>Pleyer</span>
+    <span class="player__title" data-player-title>Melodiya seçin</span>
+    <div class="player__bar"><span data-player-bar></span></div>
+  </div>
+  <button class="player__btn" type="button" aria-label="Dinlə" data-player-toggle><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+</div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
