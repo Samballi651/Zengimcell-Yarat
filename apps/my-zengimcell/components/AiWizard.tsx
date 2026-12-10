@@ -98,6 +98,11 @@ function useModeration(text: string, kind: 'description' | 'name' | 'lyrics', mo
   return st;
 }
 
+/** Product name with the "AI" part on brand green (dark purple text on green keeps contrast). */
+function Brand() {
+  return <>ZəngimCELL <span className="mz-ai-mark">AI</span></>;
+}
+
 function Highlighted({ text, hits }: { text: string; hits: Hit[] }) {
   const parts: React.ReactNode[] = [];
   let at = 0;
@@ -429,8 +434,8 @@ export function AiWizard({ initialPhone, initialSubscribed, initialFree, initial
   const lang = (inputs.lang as Lang) || 'az';
   const reviewPending = creation?.review === 'pending';
   const lyricsTitle = mode === 'musiqi' ? 'Mahnının sözləri' : mode === 'seir' ? 'Şeirin sözləri' : 'Salamlamanın mətni';
-  const head: Record<Step, { title: string; back?: () => void; count?: boolean }> = {
-    describe: { title: 'ZəngimCELL AI', count: true },
+  const head: Record<Step, { title: React.ReactNode; back?: () => void; count?: boolean }> = {
+    describe: { title: <Brand />, count: true },
     number: { title: 'Nömrəni təsdiqlə', back: () => (codeSent ? setCodeSent(false) : setStep('describe')) },
     lyrics: { title: lyricsTitle, back: () => setStep('describe'), count: true },
     generating: { title: 'Hazırlanır', count: true },
@@ -456,7 +461,7 @@ export function AiWizard({ initialPhone, initialSubscribed, initialFree, initial
         <svg className="mz-hero2__rings" aria-hidden="true" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMid slice"><g fill="none" transform="rotate(-8 800 130)"><ellipse cx="860" cy="150" rx="520" ry="120" stroke="#7C6EB0" strokeWidth="2" /><ellipse cx="880" cy="160" rx="430" ry="90" stroke="#FFFFFF" strokeOpacity=".5" strokeWidth="1.5" strokeDasharray="380 120 60 220 520 160" /></g></svg>
         <div className="mz-hero2__copy">
           <span className="mz-new">YENİ</span>
-          <h1 className="mz-hero2__title">ZəngimCELL AI</h1>
+          <h1 className="mz-hero2__title"><Brand /></h1>
           <p className="mz-hero2__lead">Zəng edənlər siqnal əvəzinə sənin mesajını eşitsin: mahnı, şeir və ya salamlama. Azərbaycanca, rusca və ya türkcə.</p>
         </div>
         <div className="mz-hero2__side">
