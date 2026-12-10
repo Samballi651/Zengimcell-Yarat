@@ -122,7 +122,8 @@ function Wave({ seed, from, len, total }: { seed: string; from: number; len: num
 }
 
 /** Moderation status line and block, shared by the description and the lyrics. */
-function ModBox({ st, text, onClean, okText }: { st: { status: ModStatus; r?: Mod; text?: string }; text: string; onClean: (v: string) => void; okText: string }) {
+function ModBox({ st, text, onClean, okText, debug }: { st: { status: ModStatus; r?: Mod; text?: string }; text: string; onClean: (v: string) => void; okText: string; debug?: boolean }) {
+  const via = debug && st.r?.checked ? <span className="mz-small"> · test: {st.r.checked.includes('l2') ? 'lüğət + AI' : 'yalnız lüğət'}{st.r.risk ? `, risk ${st.r.risk}` : ''}</span> : null;
   if (st.status === 'blocked' && st.r) {
     return (
       <div className="mz-modbox" role="alert" id="mod-box">
@@ -130,7 +131,7 @@ function ModBox({ st, text, onClean, okText }: { st: { status: ModStatus; r?: Mo
         {st.r.tags && st.r.tags.length > 0 && <div className="mz-modbox__tags">{st.r.tags.map((t) => <span key={t}>{t}</span>)}</div>}
         {st.r.reason && <span>{st.r.reason}</span>}
         {st.r.hits.length > 0 && st.text === text && <span className="mz-modbox__text"><Highlighted text={text} hits={st.r.hits} /></span>}
-        <span className="mz-modbox__help">Mətni dəyiş, düymə yenidən aktiv olacaq.</span>
+        <span className="mz-modbox__help">Mətni dəyiş, düymə yenidən aktiv olacaq.{via}</span>
         {st.r.hits.length > 0 && st.r.cleaned !== undefined && st.text === text && (
           <div><button type="button" className="mz-btn mz-btn--primary mz-btn--sm mz-btn--round" onClick={() => onClean(st.r!.cleaned!)}>Problemli hissələri sil</button></div>
         )}
@@ -146,7 +147,7 @@ function ModBox({ st, text, onClean, okText }: { st: { status: ModStatus; r?: Mo
     );
   }
   if (st.status === 'checking') return <div className="mz-modstate" aria-live="polite"><span className="mz-spinner" aria-hidden="true" />Yoxlanılır…</div>;
-  if (st.status === 'ok') return <div className="mz-modstate is-ok" aria-live="polite"><Icon name="check" size={16} />{okText}</div>;
+  if (st.status === 'ok') return <div className="mz-modstate is-ok" aria-live="polite"><Icon name="check" size={16} />{okText}{via}</div>;
   return null;
 }
 
@@ -385,7 +386,7 @@ export function YaratWizard({ initialPhone, initialSubscribed, initialFree, init
                 <div id="desc-help" className="mz-composer__help"><span>Kimə, hansı münasibətlə, hansı əhvalla</span><span>{inputs.description.length} / {DESC_MAX}</span></div>
               </div>
 
-              <ModBox st={descShown} text={inputs.description} onClean={(v) => set('description', v)} okText="Təsvir qaydalara uyğundur" />
+              <ModBox st={descShown} text={inputs.description} onClean={(v) => set('description', v)} okText="Təsvir qaydalara uyğundur" debug={testMode} />
               {nameMod.status === 'blocked' && nameMod.r && (
                 <div className="mz-modbox" role="alert"><strong>Bu adı qəbul edə bilmirik</strong><span>{nameMod.r.reason}</span></div>
               )}
@@ -439,7 +440,7 @@ export function YaratWizard({ initialPhone, initialSubscribed, initialFree, init
 
           {step === 'lyrics' && creation && (
             <>
-              <ModBox st={lyricsShown} text={lyrics} onClean={setLyrics} okText="Sözlər moderasiyadan keçdi" />
+              <ModBox st={lyricsShown} text={lyrics} onClean={setLyrics} okText="Sözlər moderasiyadan keçdi" debug={testMode} />
               <div className="mz-field">
                 <label className="mz-label" htmlFor="lyrics">Sözləri oxu və istəsən düzəlt</label>
                 <textarea id="lyrics" className={`mz-textarea mz-lyricsbox${lyricsBlocked ? ' is-error' : ''}`} value={lyrics} maxLength={1500} onChange={(e) => setLyrics(e.target.value)} />
