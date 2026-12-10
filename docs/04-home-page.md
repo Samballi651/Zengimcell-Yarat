@@ -53,9 +53,9 @@ On mobile the decorative "1 illik" card is hidden, the badge (Ø96) sits under t
 | Kategoriyalar | **Kateqoriyalar** |
 | Axtarış edin... | **Melodiya, ifaçı və ya kod** |
 
-## Menu entry for Yarat
+## Menu entry for ZəngimCELL AI
 
-The Yarat canvas adds a sidebar item **"ZəngimCELL Yarat"** with a green "YENİ" label, and replaces "Kateqoriyalar" with **"Mahnılarım"** on the Yarat page, because created melodies live there. On mobile the entry is a large purple card above the "Yenilər" collection.
+The design canvas adds a sidebar item **"ZəngimCELL AI"** with a green "YENİ" label, and replaces "Kateqoriyalar" with **"Mahnılarım"** on the ZəngimCELL AI page, because created melodies live there. On mobile the entry is a large purple card above the "Yenilər" collection.
 
 ## Review of the live build (2026-12-04)
 

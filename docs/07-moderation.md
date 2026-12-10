@@ -1,4 +1,4 @@
-# 07 · Yarat — content moderation
+# 07 · ZəngimCELL AI — content moderation
 
 Goal: nobody can create offensive or harmful content, while honest users get clear, fixable feedback. Only text that has passed moderation is ever voiced.
 
