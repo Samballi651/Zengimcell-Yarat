@@ -1,8 +1,8 @@
 // Level 2 moderation (docs/07): an AI classifier that reads meaning, not just words, in az / ru / tr / en.
 // Runs on the description, on generated lyrics and on every edit, after the L1 dictionary passes.
-// Only the text goes out, never the phone number. Turned on by ANTHROPIC_API_KEY; without it only L1 runs.
-import Anthropic from '@anthropic-ai/sdk';
-import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod';
+// Only the text goes out, never the phone number. Runs on Gemini; turned on by GEMINI_API_KEY.
+// Without the key only the L1 dictionary runs.
+import { GoogleGenAI } from '@google/genai';
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import type { Mode } from './types';
@@ -47,34 +47,38 @@ Risk levels:
 reason_az: one short, friendly sentence in Azerbaijani telling the user what to change, without quoting rules. Empty string when risk is low.
 fragments: the exact substrings of the input that are the problem, copied character for character. Empty when risk is low.`;
 
-const MODEL = () => process.env.ANTHROPIC_MODERATION_MODEL ?? 'claude-opus-5-5';
-export const aiModerationEnabled = () => Boolean(process.env.ANTHROPIC_API_KEY);
+const GEMINI_MODEL = () => process.env.GEMINI_MODERATION_MODEL ?? 'gemini-3.8-flash';
+export const aiModerationEnabled = () => Boolean(process.env.GEMINI_API_KEY);
 
-let client: Anthropic | null = null;
+// Gemini's safety filter blocked the text: treat it as clearly unacceptable.
+const DECLINED: AiVerdict = { risk: 'high', categories: ['other'], reason_az: 'Bu mətni qəbul edə bilmirik. Başqa cür yaz.', fragments: [] };
+const prompt = (text: string, kind: string, mode?: Mode) => `Kind: ${kind}${mode ? `\nMode: ${mode}` : ''}\n<text>\n${text}\n</text>`;
+
+let geminiClient: GoogleGenAI | null = null;
+async function askGemini(text: string, kind: string, mode?: Mode): Promise<AiVerdict | null> {
+  geminiClient ??= new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+  const res = await geminiClient.models.generateContent({
+    model: GEMINI_MODEL(),
+    contents: prompt(text, kind, mode),
+    config: { systemInstruction: SYSTEM, responseMimeType: 'application/json', responseJsonSchema: z.toJSONSchema(Verdict) },
+  });
+  const reason = res.candidates?.[0]?.finishReason;
+  if (res.promptFeedback?.blockReason || reason === 'SAFETY' || reason === 'PROHIBITED_CONTENT' || reason === 'BLOCKLIST') return DECLINED;
+  if (!res.text) return null;
+  const parsed = Verdict.safeParse(JSON.parse(res.text));
+  return parsed.success ? parsed.data : null;
+}
+
 const cache = new Map<string, AiVerdict>();
 
 /** Returns null when AI moderation is off or the call failed (callers then rely on L1 only, fail-open for the dev build). */
 export async function aiModerate(text: string, kind: 'description' | 'name' | 'lyrics', mode?: Mode): Promise<AiVerdict | null> {
   if (!aiModerationEnabled() || !text.trim()) return null;
-  const key = createHash('sha256').update(`${MODEL()}|${kind}|${mode}|${text}`).digest('hex');
+  const key = createHash('sha256').update(`${GEMINI_MODEL()}|${kind}|${mode}|${text}`).digest('hex');
   const hit = cache.get(key);
   if (hit) return hit;
-  client ??= new Anthropic({ timeout: 30_000, maxRetries: 1 });
   try {
-    const res = await client.messages.parse({
-      model: MODEL(),
-      max_tokens: 1024,
-      output_config: { effort: 'low', format: zodOutputFormat(Verdict) },
-      system: SYSTEM,
-      messages: [{ role: 'user', content: `Kind: ${kind}${mode ? `\nMode: ${mode}` : ''}\n<text>\n${text}\n</text>` }],
-    });
-    let verdict: AiVerdict | null;
-    if (res.stop_reason === 'refusal') {
-      // The model declined to process the text at all: treat it as clearly unacceptable.
-      verdict = { risk: 'high', categories: ['other'], reason_az: 'Bu mətni qəbul edə bilmirik. Başqa cür yaz.', fragments: [] };
-    } else {
-      verdict = res.parsed_output ?? null;
-    }
+    const verdict = await askGemini(text, kind, mode);
     if (verdict) {
       if (cache.size > 2000) cache.clear();
       cache.set(key, verdict);

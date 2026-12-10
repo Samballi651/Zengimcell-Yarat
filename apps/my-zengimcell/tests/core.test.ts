@@ -66,7 +66,7 @@ test('session: signed and tamper-proof', () => {
 
 test('moderateFull without an AI key falls back to the dictionary and labels the problem', async () => {
   const { moderateFull } = await import('../lib/moderation');
-  delete process.env.ANTHROPIC_API_KEY;
+  delete process.env.GEMINI_API_KEY;
   const bad = await moderateFull('qonşuma a x m a q de', 'description', 'musiqi');
   assert.equal(bad.ok, false);
   assert.equal(bad.risk, 'high');

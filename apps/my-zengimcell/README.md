@@ -19,7 +19,7 @@ npm test                     # unit tests
 |---|---|
 | Wizard UI: describe → number + OTP → lyrics & voice → generation → listen & choose 30s → connect OTP → done | Real |
 | L1 moderation (normalisation, Cyrillic/symbol swaps, dictionary, "Problemli hissələri sil") | Real logic, placeholder word list |
-| L2 AI moderation of description, name and lyrics (meaning, not just words; az/ru/tr/en) | Real when `ANTHROPIC_API_KEY` is set (Claude Opus 5.5, low effort, structured verdict low/medium/high). High blocks, medium lets generation run but holds connection for a moderator. Without a key only L1 runs. |
+| L2 AI moderation of description, name and lyrics (meaning, not just words; az/ru/tr/en) | Real when `GEMINI_API_KEY` is set (Gemini Flash, JSON-schema verdict low/medium/high; a safety-filter block counts as high). High blocks, medium lets generation run but holds connection for a moderator. Without a key only L1 runs. |
 | Number binding: session bound to the OTP-verified number; connect rejected if the number differs | Real (server-enforced) |
 | Pricing: 1 free per calendar month for subscribers, then 1,80 AZN; charge only at connection; idempotency key | Real logic, in-memory ledger |
 | Music & voice generation | **ElevenLabs** when `ELEVENLABS_API_KEY` is set (Music API `music_v2_5` with a composition plan of the approved lyrics; Eleven v3 TTS for Assistent). Without a key, a local synth stands in. The provider is never named in the UI. |
@@ -37,8 +37,8 @@ Test rule: numbers ending in **0** start without a ZəngimCELL subscription (to 
 | `SESSION_SECRET` | — | HMAC key for the session cookie (16+ chars). Required in production. |
 | `MOCK_OTP` | — | `true` = no SMS, code returned to the UI. Test hosts only. |
 | `ELEVENLABS_API_KEY` | — | Turns on real generation. Keep it in the host's secret store, never in git. |
-| `ANTHROPIC_API_KEY` | — | Turns on L2 AI moderation. Host secret store only. |
-| `ANTHROPIC_MODERATION_MODEL` | `claude-opus-5-5` | Model for L2 moderation. |
+| `GEMINI_API_KEY` | — | Turns on L2 AI moderation. Host secret store only. |
+| `GEMINI_MODERATION_MODEL` | `gemini-3.8-flash` | Model for L2 moderation. |
 | `ELEVENLABS_VOICE_FEMALE` / `ELEVENLABS_VOICE_MALE` | — | Voice ids for Assistent TTS. |
 | `ELEVENLABS_MUSIC_MODEL` | `music_v2_5` | |
 | `ELEVENLABS_TTS_MODEL` | `eleven_v3` | |
