@@ -2,7 +2,7 @@
 // Runs on the description, on generated lyrics and on every edit, after the L1 dictionary passes.
 // Only the text goes out, never the phone number. Runs on Gemini; turned on by GEMINI_API_KEY.
 // Without the key only the L1 dictionary runs.
-import { GoogleGenAI } from '@google/genai';
+import { ApiError, GoogleGenAI } from '@google/genai';
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import type { Mode } from './types';
@@ -48,6 +48,8 @@ reason_az: one short, friendly sentence in Azerbaijani telling the user what to 
 fragments: the exact substrings of the input that are the problem, copied character for character. Empty when risk is low.`;
 
 const GEMINI_MODEL = () => process.env.GEMINI_MODERATION_MODEL ?? 'gemini-3.8-flash';
+// Used when the main model is overloaded (503) or rate-limited (429).
+const GEMINI_FALLBACK = () => process.env.GEMINI_FALLBACK_MODEL ?? 'gemini-2.5-flash';
 export const aiModerationEnabled = () => Boolean(process.env.GEMINI_API_KEY);
 
 // Gemini's safety filter blocked the text: treat it as clearly unacceptable.
@@ -56,9 +58,23 @@ const prompt = (text: string, kind: string, mode?: Mode) => `Kind: ${kind}${mode
 
 let geminiClient: GoogleGenAI | null = null;
 async function askGemini(text: string, kind: string, mode?: Mode): Promise<AiVerdict | null> {
+  const models = [...new Set([GEMINI_MODEL(), GEMINI_FALLBACK()])];
+  for (let i = 0; i < models.length; i++) {
+    try {
+      return await askGeminiModel(models[i], text, kind, mode);
+    } catch (e) {
+      const busy = e instanceof ApiError && (e.status === 503 || e.status === 429);
+      if (!busy || i === models.length - 1) throw e;
+      console.warn(`[ai-moderation] ${models[i]} busy (${(e as ApiError).status}), trying ${models[i + 1]}`);
+    }
+  }
+  return null;
+}
+
+async function askGeminiModel(model: string, text: string, kind: string, mode?: Mode): Promise<AiVerdict | null> {
   geminiClient ??= new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
   const res = await geminiClient.models.generateContent({
-    model: GEMINI_MODEL(),
+    model,
     contents: prompt(text, kind, mode),
     config: { systemInstruction: SYSTEM, responseMimeType: 'application/json', responseJsonSchema: z.toJSONSchema(Verdict) },
   });
